@@ -65,6 +65,9 @@ export default buildConfig({
     },
     user: Users.slug,
   },
+  auth: {
+    passwordHashIterations: 100_000,
+  },
   collections: [Users, Pages, Categories, Media],
   db: sqliteD1Adapter({ binding: cloudflare.env.D1, push: false }),
   editor: lexicalEditor({

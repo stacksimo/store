@@ -18,6 +18,23 @@ describe('API', () => {
     expect(users).toBeDefined()
   })
 
+  it('registers and authenticates users with Workers-compatible password hashing', async () => {
+    expect(payload.config.auth.passwordHashIterations).toBe(100_000)
+    const credentials = {
+      email: `auth-test-${crypto.randomUUID()}@example.invalid`,
+      password: crypto.randomUUID(),
+    }
+    const user = await payload.create({ collection: 'users', data: credentials })
+
+    try {
+      const login = await payload.login({ collection: 'users', data: credentials })
+      expect(login.user?.id).toBe(user.id)
+      expect(login.token).toBeTruthy()
+    } finally {
+      await payload.delete({ collection: 'users', id: user.id })
+    }
+  })
+
   it('stores a catalog item, cart, and order in D1', async () => {
     const product = await payload.create({
       collection: 'products',
