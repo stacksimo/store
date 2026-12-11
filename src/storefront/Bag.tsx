@@ -43,8 +43,13 @@ function changeBag(slug: string, add: boolean) {
   window.dispatchEvent(new Event(storageKey))
 }
 
-export function AddToBag({ slug, price }: { slug: string; price?: number }) {
+export function AddToBag({ slug, price, checkout }: { slug: string; price?: number; checkout?: string }) {
   const added = useBag().includes(slug)
+  if (checkout) return (
+    <a className="btn wide" href={checkout}>
+      Buy now{price !== undefined && ' · ' + formatPrice(price)} ↗
+    </a>
+  )
   return (
     <button
       className="btn wide"

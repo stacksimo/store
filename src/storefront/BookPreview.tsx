@@ -9,7 +9,7 @@ export function RecipePreview({ book, phone = false }: { book: Listing; phone?: 
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(0)
   const [textView, setTextView] = useState(false)
-  const pages = book.gallery.slice(2, 5)
+  const pages = book.slug === 'pasta-for-two' ? book.gallery.slice(1, 4) : book.gallery.slice(2, 5)
   if (!pages.length) return null
   const open = () => {
     setIndex(0)
@@ -112,7 +112,7 @@ export function RecipePreview({ book, phone = false }: { book: Listing; phone?: 
             </button>
           </div>
           <div onClick={() => dialog.current?.close()}>
-            <AddToBag slug={book.slug} price={book.price} />
+            <AddToBag slug={book.slug} price={book.price} checkout={book.checkout} />
           </div>
         </div>
       </dialog>

@@ -18,7 +18,7 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const { cookbooks, bundles, sample } = await getCatalog()
-  const preview = cookbooks.find((book) => book.slug === 'pasta-please') ?? cookbooks[0]
+  const preview = cookbooks.find((book) => book.slug === 'pasta-for-two') ?? cookbooks[0]
   return (
     <div className="polished-home">
       <section className="wrap polished-hero" aria-labelledby="cookbook-title">
@@ -41,7 +41,7 @@ export default async function HomePage() {
         <a href="#shop" className="hero-books" aria-label="Explore our illustrated cookbooks">
           {preview &&
             [
-              cookbooks[1]?.image ?? preview.gallery[2]?.url,
+              cookbooks.find(book => book.slug !== preview.slug)?.image ?? preview.gallery[2]?.url,
               preview.image,
               cookbooks[6]?.image ?? preview.gallery[1]?.url,
             ].map(
@@ -60,7 +60,7 @@ export default async function HomePage() {
             )}
         </a>
       </section>
-      <Catalog books={cookbooks} />
+      <Catalog books={preview ? [preview, ...cookbooks.filter(book => book.slug !== preview.slug)] : cookbooks} />
       {preview && <PhonePreview book={preview} />}
       {bundles.length > 0 && (
         <section id="bundles" className="cookbook-wrap cookbook-section">

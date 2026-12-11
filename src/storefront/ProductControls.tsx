@@ -50,7 +50,7 @@ export function StickyPurchase({ book }: { book: Listing }) {
         <strong>{book.title}</strong>
         <small>{book.recipes.length} recipes · Illustrated PDF</small>
       </div>
-      <AddToBag slug={book.slug} price={book.price} />
+      <AddToBag slug={book.slug} price={book.price} checkout={book.checkout} />
     </div>
   )
 }

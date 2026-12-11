@@ -7,6 +7,7 @@ import { Faq } from './Faq'
 
 export function BookFeature({ book }: { book: Listing }) {
   const breakfast = book.slug === 'high-protein-weekday-breakfasts'
+  const pasta = book.slug === 'pasta-for-two'
   return (
     <article
       className="has-sticky pasta-product revised-product"
@@ -23,7 +24,7 @@ export function BookFeature({ book }: { book: Listing }) {
             <div className="product-top-facts">
               <strong>{formatPrice(book.price)}</strong>
               <span>
-                {book.recipes.length} recipes{breakfast && ' · 98 illustrated pages'}
+                {book.recipes.length} recipes{breakfast && ' · 98 illustrated pages'}{pasta && ' · 94 illustrated pages'}
                 <br />
                 Digital PDF
               </span>
@@ -32,18 +33,18 @@ export function BookFeature({ book }: { book: Listing }) {
           <ProductGallery book={book} />
           <div className="buyer-product-details">
             <div className="product-actions primary-purchase">
-              <AddToBag slug={book.slug} price={book.price} />
+              <AddToBag slug={book.slug} price={book.price} checkout={book.checkout} />
               <RecipePreview book={book} />
             </div>
             <p className="purchase-delivery">Instant PDF download after payment</p>
-            {breakfast && (
+            {(breakfast || pasta) && (
               <>
                 <div className="fit-facts">
-                  {[
+                  {(pasta ? [['ESTIMATED TIME', '30–50 min'], ['SERVINGS', 'Serves two'], ['EQUIPMENT', 'Pot + skillet']] : [
                     ['FORMAT', 'US Letter PDF'],
                     ['MEAL PLANS', 'Two five-day plans'],
                     ['PORTIONS', 'Breakfast for one'],
-                  ].map(([k, v]) => (
+                  ]).map(([k, v]) => (
                     <div key={k}>
                       <span>{k}</span>
                       <strong>{v}</strong>
@@ -55,8 +56,7 @@ export function BookFeature({ book }: { book: Listing }) {
                     Ingredients &amp; equipment <span>＋</span>
                   </summary>
                   <p>
-                    Each recipe lists its ingredients and equipment. Open the sample to see what you
-                    need for the breakfast burritos.
+                    {pasta ? 'Each recipe lists its ingredients and equipment. Some dishes use a food processor or an oven.' : 'Each recipe lists its ingredients and equipment. Open the sample to see what you need for the breakfast burritos.'}
                   </p>
                 </details>
               </>
@@ -70,22 +70,23 @@ export function BookFeature({ book }: { book: Listing }) {
           </div>
         </section>
       </div>
-      {breakfast && (
+      {(breakfast || pasta) && (
         <section className="taste-section wrap pasta-taste">
           <div className="section-head">
             <h2>On the menu.</h2>
           </div>
           <div className="pasta-dish-grid">
-            {['burrito', 'quiche', 'wedge'].map((image, i) => (
+            {(pasta ? ['penne', 'sage', 'prawn'] : ['burrito', 'quiche', 'wedge']).map((image, i) => (
               <article className="pasta-dish-card" key={image}>
                 <img
-                  src={'/cookbook-art/breakfast/' + image + '.webp'}
+                  src={(pasta ? '/cookbook-art/pasta/' : '/cookbook-art/breakfast/') + image + '.webp'}
                   alt=""
                   width="428"
                   height="428"
                 />
                 <div>
-                  <h3>{book.recipes[i]}</h3>
+                  {pasta && <small>{[35, 32, 34][i]} MIN · SERVES 2</small>}
+                  <h3>{book.recipes[pasta ? [0, 12, 20][i] : i]}</h3>
                 </div>
               </article>
             ))}
@@ -95,12 +96,12 @@ export function BookFeature({ book }: { book: Listing }) {
       <nav className="product-tabs" aria-label="Cookbook details">
         <div className="wrap">
           <a href="#inside">All {book.recipes.length} recipes</a>
-          {breakfast && <a href="#watch">The illustrated steps</a>}
+          {(breakfast || pasta) && <a href="#watch">The illustrated steps</a>}
           <a href="#faq">Good to know</a>
         </div>
       </nav>
       <RecipeIndex recipes={book.recipes} />
-      {breakfast && (
+      {(breakfast || pasta) && (
         <section className="section pasta-steps-section" id="watch">
           <div className="wrap">
             <div className="pasta-steps-heading">
@@ -110,9 +111,9 @@ export function BookFeature({ book }: { book: Listing }) {
               </div>
             </div>
             <div className="pasta-step-grid">
-              {['Prepare the filling', 'Beat the eggs', 'Cook the scramble'].map((step, i) => (
+              {(pasta ? ['Heat the water', 'Cook the penne', 'Soften the fennel'] : ['Prepare the filling', 'Beat the eggs', 'Cook the scramble']).map((step, i) => (
                 <figure key={step}>
-                  <img src={'/cookbook-art/breakfast/step' + (i + 1) + '.webp'} alt="" />
+                  <img src={(pasta ? '/cookbook-art/pasta/step' : '/cookbook-art/breakfast/step') + (i + 1) + '.webp'} alt="" />
                   <figcaption>
                     <span>0{i + 1}</span>
                     <strong>{step}</strong>
