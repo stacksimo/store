@@ -1,0 +1,22 @@
+.dashboard .before-dashboard {
+  margin-bottom: calc(var(--base) * 1.5);
+
+  & .before-dashboard__banner {
+    & h4 {
+      margin: 0;
+    }
+  }
+
+  & .before-dashboard__instructions {
+    list-style: decimal;
+    margin-bottom: calc(var(--base) * 0.5);
+
+    & li {
+      width: 100%;
+    }
+  }
+
+  & a:hover {
+    opacity: 0.85;
+  }
+}
