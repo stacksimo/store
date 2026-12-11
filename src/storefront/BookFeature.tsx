@@ -87,7 +87,7 @@ export function BookFeature({ book, related }: { book: Listing; related: Listing
                   height="428"
                 />
                 <div>
-                  {pasta && <small>{[35, 32, 34][i]} MIN · SERVES 2</small>}
+                  {pasta && <small className="eyebrow red">{[35, 32, 34][i]} MIN · SERVES 2</small>}
                   <h3>{book.recipes[pasta ? [0, 12, 20][i] : i]}</h3>
                 </div>
               </article>

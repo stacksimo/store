@@ -536,7 +536,7 @@ to{transform:translate(0)}
 .sticky-purchase .btn{min-height:44px;padding:10px 17px;font-size:.8rem;white-space:nowrap}
 .has-sticky{padding-bottom:85px}
 .related .product-grid{grid-template-columns:1fr 1fr}
-.related .product-card:last-child{display:none}
+.related .product-card:nth-child(n+3){display:none}
 .bundle-inclusions{grid-template-columns:1fr 1fr;gap:25px 17px}
 .bundle-inclusion h3{font-size:1.2rem}
 .bundle-inclusion p{font-size:.7rem}
@@ -1896,3 +1896,5 @@ body:has(.payment-page) .site-header:not(.checkout-header) .nav-actions > :not(d
 body:has(.payment-page) .site-footer { display: none; }
 body:has(.payment-page) .site-header:not(.checkout-header),
 body:has(.payment-page) .site-header:not(.checkout-header) .nav-row { height: 0; min-height: 0; border: 0; }
+
+@media (max-width:700px){.revised-product .pasta-dish-card>img[src*="/cookbook-art/pasta/"]{aspect-ratio:3/2;object-fit:cover}}
