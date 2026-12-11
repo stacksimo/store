@@ -12,7 +12,9 @@ function plainText(node: unknown): string {
   return ''
 }
 
-function listing(product: Product): Listing {
+type CatalogProduct = Pick<Product, 'title' | 'slug' | 'gallery' | 'description' | 'categories' | 'priceInUSD' | 'includedRecipes' | 'gumroadURL'>
+
+function listing(product: CatalogProduct): Listing {
   const image = product.gallery?.[0]?.image
   let checkout: string | undefined
   if (product.gumroadURL) {
