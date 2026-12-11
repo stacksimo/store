@@ -1,6 +1,6 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { OpenCartButton } from '@/components/Cart/OpenCart'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { type Listing, formatPrice } from './catalog'
@@ -39,15 +39,21 @@ function changeBag(slug: string, add: boolean) {
 
 export function AddToBag({ slug }: { slug: string }) {
   const added = useBag().includes(slug)
-  return <button className="cookbook-button" disabled={added} onClick={() => changeBag(slug, true)}>
-    {added ? 'Added to bag' : 'Add to bag'}
+  return <button className="cookbook-button" onClick={() => {changeBag(slug, true); window.dispatchEvent(new Event("open-cookbook-bag"))}}>
+    {added ? 'View bag' : 'Add to bag'}
   </button>
 }
 
 export function CookbookBag({listings}: {listings: Listing[]}) {
   const slugs = useBag()
   const items = listings.filter(item => slugs.includes(item.slug))
-  return <Sheet>
+  const [open,setOpen] = useState(false)
+  useEffect(() => {
+    const show = () => setOpen(true)
+    window.addEventListener('open-cookbook-bag', show)
+    return () => window.removeEventListener('open-cookbook-bag', show)
+  }, [])
+  return <Sheet open={open} onOpenChange={setOpen}>
     <SheetTrigger asChild><OpenCartButton quantity={items.length} /></SheetTrigger>
     <SheetContent className="overflow-y-auto p-6">
       <SheetHeader>

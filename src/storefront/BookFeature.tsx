@@ -1,37 +1,24 @@
 import Link from 'next/link'
 import { formatPrice, type Listing } from './catalog'
 import { AddToBag } from './Bag'
+import { RecipePreview, ProductGallery } from './BookPreview'
 
 export function BookFeature({ book }: { book: Listing }) {
-  const [cover, food, ...pages] = book.gallery
-  return <article className="cookbook-wrap breakfast-feature">
-    <section id="shop" className="breakfast-hero">
-      <div>
-        <p className="cookbook-eyebrow">Illustrated digital cookbook</p>
-        <h1>{book.title}</h1>
-        <p>{book.description}</p>
-        <div className="breakfast-actions">
-          {book.checkout && <a className="cookbook-button" href={book.checkout}>Get the cookbook · {formatPrice(book.price)}</a>}
-          <Link className="cookbook-text-link" href="#how-it-works">Look inside ↓</Link>
-        </div>
+  return <article className="cookbook-wrap cookbook-section">
+    <Link className="cookbook-text-link" href="/#shop">← All the cookbooks</Link>
+    <section className="reference-product">
+      <div className="reference-title"><h1>{book.title}</h1><p>{book.description.split('. ')[0]}.</p>
+        <div><strong>{formatPrice(book.price)}</strong><span>{book.recipes.length > 0 && book.recipes.length + ' recipes · '}Digital PDF</span></div>
       </div>
-      <a className="breakfast-cover" href="#how-it-works" aria-label={'Look inside ' + book.title}>
-        {food && <img className="breakfast-food" src={food.url} alt={food.alt} />}
-        <img className="breakfast-book" src={cover?.url ?? book.image} alt={cover?.alt ?? book.title} />
-      </a>
+      <ProductGallery book={book}/>
+      <div className="reference-purchase"><AddToBag slug={book.slug}/><RecipePreview book={book}/>
+        <p>Instant PDF download after payment</p>
+        <details><summary>About this cookbook</summary><p>{book.description}</p></details>
+      </div>
     </section>
-    {pages.length > 0 && <section id="how-it-works" className="cookbook-section breakfast-inside">
-      <h2>Look inside.</h2>
-      <div className="breakfast-pages">{pages.map(page => <figure key={page.url}>
-        <a href={page.url} target="_blank" rel="noreferrer" aria-label={'Open full-size preview: ' + page.alt}><img loading="lazy" src={page.url} alt={page.alt} /></a>
-        <figcaption>{page.alt}</figcaption>
-      </figure>)}</div>
+    {book.recipes.length > 0 && <section id="inside" className="cookbook-section"><h2>All {book.recipes.length} recipes.</h2>
+      <ol className="recipe-names">{book.recipes.slice(0,6).map(name=><li key={name}>{name}</li>)}</ol>
+      {book.recipes.length>6 && <details><summary>See all {book.recipes.length} recipes</summary><ol start={7} className="recipe-names">{book.recipes.slice(6).map(name=><li key={name}>{name}</li>)}</ol></details>}
     </section>}
-    <section id="faq" className="cookbook-section breakfast-order">
-      <div><h2>Your cookbook to keep.</h2><p>Buy once on Gumroad and download the PDF from your receipt.</p></div>
-      <div className="breakfast-actions"><AddToBag slug={book.slug} />
-        {book.checkout && <a className="cookbook-button" href={book.checkout}>Buy on Gumroad · {formatPrice(book.price)}</a>}
-      </div>
-    </section>
   </article>
 }

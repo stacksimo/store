@@ -519,19 +519,23 @@ body {
   max-width: 100%;
   height: auto;
 }
-.breakfast-hero { display:grid; grid-template-columns: 0.95fr 1.05fr; align-items:center; gap:5%; padding-block:clamp(2.5rem,7vw,7rem); }
-.breakfast-feature h1,.breakfast-feature h2 { font-family:var(--cook-serif); line-height:1; letter-spacing:-.055em; }
-.breakfast-feature h1 { font-size:clamp(3rem,6vw,6.5rem); margin:1rem 0 1.25rem; }
-.breakfast-feature h2 { font-size:clamp(2.6rem,5vw,5rem); margin-bottom:1.25rem; }
-.breakfast-hero p:not(.cookbook-eyebrow),.breakfast-order p { max-width:46ch; line-height:1.6; }
-.breakfast-actions { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; margin-top:1.5rem; }
-.breakfast-cover { position:relative; display:grid; place-items:center; isolation:isolate; background:var(--cook-soft); border-radius:48% 48% 1rem 1rem; aspect-ratio:1.12; }
-.breakfast-book { width:45%; transform:rotate(-7deg) translateX(-35%); box-shadow:.4rem .7rem 1.4rem #26203644; }
-.breakfast-food { position:absolute; width:53%; right:5%; bottom:13%; transform:rotate(7deg); box-shadow:.2rem .5rem 1rem #26203630; }
-.breakfast-pages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem 1.4rem; }
-.breakfast-pages figure { margin:0; }
-.breakfast-pages a { display:grid; place-items:center; padding:8%; background:var(--cook-peach); border-radius:1rem; }
-.breakfast-pages img { width:100%; aspect-ratio:.72; object-fit:contain; }
-.breakfast-pages figcaption { margin-top:.7rem; font-weight:600; }
-.breakfast-order { border-top:1px solid var(--cook-rule); }
-@media(max-width:760px){.breakfast-hero{grid-template-columns:1fr;gap:2rem}.breakfast-cover{max-width:28rem;width:100%;margin:auto}.breakfast-pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .7rem}}
+.cookbook-hero-art.single-cover img:nth-of-type(1){width:50%;left:25%;top:3%;rotate:5deg}
+.preview-phone-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:5%;row-gap:1.2rem}
+.preview-phone-layout h2{align-self:end;margin:0}
+.preview-phone-layout>.preview-outline{grid-column:1;align-self:start;justify-self:start}
+.preview-phone-layout>.cookbook-phone{grid-column:2;grid-row:1/3}
+.preview-outline{background:transparent;color:var(--cook-brand);border:1px solid currentColor}
+.recipe-dialog{margin:auto;width:min(94vw,42rem);max-height:90dvh;border:0;padding:0;border-radius:1rem;color:var(--cook-ink);background:var(--cook-paper);overflow:auto}
+.recipe-dialog::backdrop{background:#191421aa}
+.preview-inner{position:relative;padding:1.5rem}.preview-inner h2{font-size:2rem;padding-right:2rem}
+.preview-inner>img{margin:auto;max-width:100%;max-height:65dvh;object-fit:contain}
+.preview-close{float:right;font-size:2rem;line-height:1;padding:.3rem .7rem;background:var(--cook-paper);border-radius:50%}
+.preview-tabs,.gallery-thumbs{display:flex;gap:.5rem;margin:1rem 0;overflow-x:auto}
+.preview-tabs button{padding:.5rem .8rem;border:1px solid var(--cook-rule);border-radius:2rem}
+.preview-tabs [aria-pressed=true]{background:var(--cook-brand);color:var(--cook-on-brand)}
+.reference-product{display:grid;grid-template-columns:1fr 1fr;gap:1rem 5%;margin-top:2rem;align-items:start}
+.reference-title,.reference-purchase{grid-column:2}.reference-title h1{margin-bottom:1rem}.reference-title>div{display:flex;gap:1.5rem;align-items:center;margin-top:1rem}.reference-title strong{font-size:1.6rem}
+.product-image-gallery{grid-column:1;grid-row:1/3;min-width:0}.gallery-stage{position:relative;display:grid;place-items:center;background:var(--cook-soft);padding:1.5rem;width:100%;border-radius:.65rem}.gallery-stage img{height:min(48vh,30rem);object-fit:contain;max-width:100%}.gallery-stage span{position:absolute;bottom:.6rem;right:.6rem;background:var(--cook-paper);padding:.35rem .7rem;border-radius:2rem;font-size:.8rem}
+.gallery-thumbs button{min-width:3.4rem;border:2px solid transparent}.gallery-thumbs [aria-pressed=true]{border-color:var(--cook-brand)}.gallery-thumbs img{height:4rem;width:3.4rem;object-fit:contain}
+.reference-purchase{display:grid;gap:.9rem}.reference-purchase details,.recipe-names li{border-top:1px solid var(--cook-rule);padding:.65rem 0}.recipe-names{list-style:decimal inside}
+@media(max-width:760px){.reference-product{display:flex;flex-direction:column}.product-image-gallery,.reference-purchase{width:100%}.preview-phone-layout{grid-template-columns:1fr;text-align:center}.preview-phone-layout>.cookbook-phone,.preview-phone-layout>.preview-outline{grid-column:1;grid-row:auto;justify-self:center}}

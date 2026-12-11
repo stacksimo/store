@@ -22,7 +22,7 @@ export async function Header() {
             <sup aria-hidden="true">✳</sup>
           </Link>
           <nav aria-label="Main navigation">
-            <Link href={cookbooks.length === 1 ? '/cookbooks/' + cookbooks[0].slug : '/#shop'}>{cookbooks.length === 1 ? 'The cookbook' : 'The cookbooks'}</Link>
+            <Link href="/#shop">{cookbooks.length === 1 ? 'The cookbook' : 'The cookbooks'}</Link>
             <Link href="/#how-it-works">Look inside</Link>
             {bundles.length > 0 && <Link href="/#bundles">The whole collection</Link>}
           </nav>

@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { BookFeature } from '@/storefront/BookFeature'
+import { PhonePreview } from '@/storefront/BookPreview'
 import { Catalog } from '@/storefront/CookbookCatalog'
 import { getCatalog } from '@/storefront/getCatalog'
 import { formatPrice, storeName } from '@/storefront/catalog'
@@ -43,7 +43,6 @@ const faq = [
 
 export default async function HomePage() {
   const { cookbooks, bundles, sample } = await getCatalog()
-  if (cookbooks.length === 1 && !bundles.length && !sample) return <BookFeature book={cookbooks[0]} />
   const preview = cookbooks.find(book => book.slug === 'pasta-please') ?? cookbooks[0]
   return (
     <>
@@ -55,16 +54,15 @@ export default async function HomePage() {
             To <em>served.</em>
           </h1>
           <p>
-            Illustrated cookbooks for whatever
-            <br className="cookbook-desktop-break" /> sounds good.
+            {cookbooks.length === 1 ? "An illustrated cookbook for high-protein weekday breakfasts." : "Illustrated cookbooks for whatever sounds good."}
           </p>
           <a className="cookbook-button" href="#shop">
-            Explore the cookbooks <ArrowRight size={20} aria-hidden="true" />
+            {cookbooks.length === 1 ? 'Explore the cookbook' : 'Explore the cookbooks'} <ArrowRight size={20} aria-hidden="true" />
           </a>
         </div>
         <a
           href="#shop"
-          className="cookbook-hero-art"
+          className={cookbooks.length === 1 ? "cookbook-hero-art single-cover" : "cookbook-hero-art"}
           aria-label="Explore our illustrated cookbooks"
         >
           <div aria-hidden="true" className="cookbook-hero-shape" />
@@ -81,34 +79,8 @@ export default async function HomePage() {
         </a>
       </section>
       <Catalog books={cookbooks} />
-      {preview && <section id="how-it-works" className="cookbook-preview">
-        <div className="cookbook-wrap cookbook-feature">
-          <div>
-            <h2>
-              Your cookbook.
-              <br />
-              On your phone.
-            </h2>
-            <Link className="cookbook-button" href={'/cookbooks/' + preview.slug}>
-              Take a look inside <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-          </div>
-          <Link
-            href={'/cookbooks/' + preview.slug}
-            className="cookbook-phone"
-            aria-label={'Look inside ' + preview.title}
-          >
-            <Image
-              src={preview.slug === 'pasta-please' ? '/cookbook-art/ingredients.webp' : preview.image}
-              alt="Illustrated ingredient page"
-              width={420}
-              height={640}
-            />
-          </Link>
-        </div>
-      </section>
-      }
-      <section id="bundles" className="cookbook-wrap cookbook-section">
+      {preview && <PhonePreview book={preview} />}
+      {bundles.length > 0 && <section id="bundles" className="cookbook-wrap cookbook-section">
         <h2>Good together.</h2>
         <div className="cookbook-bundles">
           {bundles.map((bundle) => {
@@ -146,6 +118,7 @@ export default async function HomePage() {
           })}
         </div>
       </section>
+      }
       {sample && <section id="free-cookbook" className="cookbook-wrap cookbook-section">
         <div className="cookbook-feature cookbook-free">
           <Link href="/free-cookbook" aria-label="Explore the free cookbook">
@@ -172,7 +145,7 @@ export default async function HomePage() {
       <section id="faq" className="cookbook-wrap cookbook-section cookbook-faq">
         <h2>Good to know.</h2>
         <div>
-          {faq.map(([question, answer]) => (
+          {faq.filter(([question]) => bundles.length > 0 || !question.includes('bundle')).map(([question, answer]) => (
             <details key={question}>
               <summary>{question}</summary>
               <p>{answer}</p>
