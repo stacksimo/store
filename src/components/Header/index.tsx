@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { storeName } from '@/storefront/catalog'
+import { CookbookBag } from '@/storefront/Bag'
 
 export function Header() {
   return (
@@ -22,6 +23,7 @@ export function Header() {
             <Link href="/#how-it-works">Look inside</Link>
             <Link href="/#bundles">The whole collection</Link>
           </nav>
+          <CookbookBag />
         </div>
       </header>
     </>

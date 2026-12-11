@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { bundles, cookbooks, formatPrice } from './catalog'
 
 import { gumroadCheckoutUrl } from './gumroad'
+import { AddToBag } from './Bag'
 
 export function StorefrontDetail({ slug, bundle = false }: { slug: string; bundle?: boolean }) {
   const book = bundle ? undefined : cookbooks.find((item) => item.slug === slug)
@@ -38,6 +39,7 @@ export function StorefrontDetail({ slug, bundle = false }: { slug: string; bundl
           <h1>{listing.title}</h1>
           <p>{listing.description}</p>
           <p className="cookbook-detail-price">{formatPrice(listing.price)}</p>
+          <AddToBag slug={slug} />
           {checkoutUrl ? (
             <a className="cookbook-button" href={checkoutUrl}>
               Buy on Gumroad
