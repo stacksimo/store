@@ -1,18 +1,13 @@
 import Link from 'next/link'
-import React from 'react'
-
-import { Button } from '@/components/ui/button'
-
 export default function NotFound() {
   return (
-    <div className="container py-28">
-      <div className="prose max-w-none">
-        <h1 style={{ marginBottom: 0 }}>404</h1>
-        <p className="mb-4">This page could not be found.</p>
-      </div>
-      <Button asChild variant="default">
-        <Link href="/">Go home</Link>
-      </Button>
-    </div>
+    <section className="wrap empty-state">
+      <span className="eyebrow red">Page not found</span>
+      <h1>This page isn’t on the menu.</h1>
+      <p>Let’s find you something delicious.</p>
+      <Link href="/" className="btn">
+        Back to the cookbook →
+      </Link>
+    </section>
   )
 }

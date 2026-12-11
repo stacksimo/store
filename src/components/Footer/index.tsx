@@ -35,10 +35,12 @@ export async function Footer() {
             </div>
           </div>
         </div>
-        <p className="footer-bottom">
-          © {new Date().getFullYear()} {storeName}. Digital PDFs · AI-created illustrations · No
-          physical books
-        </p>
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {storeName}.
+          </span>
+          <span>Digital PDFs · Illustrated recipes · No physical books</span>
+        </div>
       </div>
     </footer>
   )

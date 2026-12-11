@@ -25,7 +25,7 @@ function subscribe(update: () => void) {
   }
 }
 
-function useBag() {
+export function useBag() {
   const value = useSyncExternalStore(subscribe, snapshot, () => '')
   return value.split(',').filter(Boolean)
 }
@@ -127,14 +127,9 @@ export function CookbookBag({ listings }: { listings: Listing[] }) {
               <strong>Subtotal</strong>
               <span>{formatPrice(items.reduce((n, item) => n + item.price, 0))} USD</span>
             </div>
-            {items.map(
-              (item) =>
-                item.checkout && (
-                  <a className="btn wide" key={item.slug} href={item.checkout}>
-                    {items.length === 1 ? 'Secure checkout' : 'Buy ' + item.title} ↗
-                  </a>
-                ),
-            )}
+            <a className="btn wide" href="/checkout?storefront=cookbook">
+              Secure checkout →
+            </a>
             <p className="checkout-caption">Instant PDFs · No subscription</p>
           </div>
         )}

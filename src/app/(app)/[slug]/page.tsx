@@ -33,9 +33,19 @@ export default async function Page({ params }: Args) {
 
   if (!page && slug === 'privacy' && !draftModeEnabled) {
     return (
-      <article className="cookbook-wrap cookbook-section cookbook-prose">
-        <h1>Privacy.</h1>
-        <p>The storefront privacy notice is being prepared.</p>
+      <article className="policy">
+        <span className="eyebrow red">Good to know</span>
+        <h1>Your privacy.</h1>
+        <h2>Your bag</h2>
+        <p>
+          Your browser stores the cookbook selections in your bag. Removing a cookbook updates that
+          selection on this device.
+        </p>
+        <h2>Orders and downloads</h2>
+        <p>
+          Gumroad handles checkout, purchase receipts, and delivery of the digital cookbook. Open
+          your Gumroad receipt to access your purchase.
+        </p>
       </article>
     )
   }

@@ -1887,3 +1887,12 @@ to{opacity:1;transform:translateY(0)}
 .hero-books:before { background: var(--cook-soft); }
 .hero-books img { aspect-ratio: 1122 / 1402; object-fit: cover; }
 .preview-page-tabs [aria-current="page"] { border-color: var(--red); color: var(--red); }
+
+.preview-phone img { aspect-ratio: 1080 / 1980; object-fit: contain; }
+body:has(.payment-page) > :where(div,header) .announce,
+body:has(.payment-page) .announce,
+body:has(.payment-page) .site-header:not(.checkout-header) > .nav-row > :not(.nav-actions),
+body:has(.payment-page) .site-header:not(.checkout-header) .nav-actions > :not(dialog),
+body:has(.payment-page) .site-footer { display: none; }
+body:has(.payment-page) .site-header:not(.checkout-header),
+body:has(.payment-page) .site-header:not(.checkout-header) .nav-row { height: 0; min-height: 0; border: 0; }
