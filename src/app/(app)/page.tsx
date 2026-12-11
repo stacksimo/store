@@ -1,13 +1,15 @@
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { BookFeature } from '@/storefront/BookFeature'
 import { Catalog } from '@/storefront/CookbookCatalog'
 import { getCatalog } from '@/storefront/getCatalog'
 import { formatPrice, storeName } from '@/storefront/catalog'
 
-export const metadata = {
-  title: storeName + ' | Less scrolling. More cooking.',
-  description: 'Illustrated digital cookbooks for whatever sounds good.',
+export async function generateMetadata() {
+  const { cookbooks } = await getCatalog()
+  const book = cookbooks.length === 1 ? cookbooks[0] : undefined
+  return { title: book ? book.title + ' | ' + storeName : storeName, description: book?.description }
 }
 
 const faq = [
@@ -41,6 +43,7 @@ const faq = [
 
 export default async function HomePage() {
   const { cookbooks, bundles, sample } = await getCatalog()
+  if (cookbooks.length === 1 && !bundles.length && !sample) return <BookFeature book={cookbooks[0]} />
   const preview = cookbooks.find(book => book.slug === 'pasta-please') ?? cookbooks[0]
   return (
     <>
