@@ -39,7 +39,7 @@ export function StickyPurchase({ book }: { book: Listing }) {
     const target = document.querySelector('.primary-purchase')
     if (!target) return
     const observer = new IntersectionObserver(([entry]) =>
-      setVisible(entry.boundingClientRect.bottom < 0),
+      setVisible(!entry.isIntersecting),
     )
     observer.observe(target)
     return () => observer.disconnect()

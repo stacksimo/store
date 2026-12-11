@@ -15,22 +15,30 @@ function plainText(node: unknown): string {
 type CatalogProduct = Pick<Product, 'title' | 'slug' | 'gallery' | 'description' | 'categories' | 'priceInUSD' | 'includedRecipes' | 'gumroadURL'>
 
 function listing(product: CatalogProduct): Listing {
-  const image = product.gallery?.[0]?.image
+  const gallery = (product.gallery ?? []).flatMap(({ image: media }) => {
+    if (typeof media !== 'object' || !media?.url) return []
+    const url = product.slug === 'pasta-for-two' && media.filename === 'Pasta-for-Two-Poster.jpg'
+      ? '/cookbook-art/pasta/pasta-for-two-cover.webp' : media.url
+    return [{ url, alt: media.alt }]
+  })
   let checkout: string | undefined
   if (product.gumroadURL) {
     const url = new URL(product.gumroadURL)
     url.searchParams.set('wanted', 'true')
     checkout = url.href
   }
+  const categories = (product.categories ?? []).flatMap(c => typeof c === 'object' ? [c.title] : [])
+  if (!categories.length && product.slug === 'pasta-for-two') categories.push('Pasta')
+  if (!categories.length && product.slug === 'high-protein-weekday-breakfasts') categories.push('High protein')
   return {
     slug: product.slug!,
     title: product.title,
     price: product.priceInUSD ?? 0,
-    image: (typeof image === 'object' && image?.url) || '/cookbook-mark.svg',
-    gallery: (product.gallery ?? []).flatMap(({image}) => typeof image === 'object' && image?.url ? [{url: image.url, alt: image.alt}] : []),
+    image: gallery[0]?.url || '/cookbook-mark.svg',
+    gallery,
     description: plainText(product.description?.root),
     recipes: (product.includedRecipes ?? '').split('\n').map(s => s.trim()).filter(Boolean),
-    categories: (product.categories ?? []).flatMap(c => typeof c === 'object' ? [c.title] : []),
+    categories,
     checkout,
   }
 }

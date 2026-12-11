@@ -15,7 +15,7 @@ export async function StorefrontDetail({ slug, bundle = false }: { slug: string;
   const collection = bundle ? bundles.find((item) => item.slug === slug) : undefined
   const listing = book ?? collection
   if (!listing) notFound()
-  if (book && book.gallery.length > 1) return <BookFeature book={book} />
+  if (book && book.gallery.length > 1) return <BookFeature book={book} related={cookbooks.filter(item => item.slug !== slug).slice(0, 3)} />
 
   const checkoutUrl = listing.checkout
 

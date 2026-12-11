@@ -26,7 +26,7 @@ export function MobileMenu({ bundles }: { bundles: boolean }) {
         }}
         onClick={() => setOpen(false)}
       >
-        <a href="/#shop">The cookbook</a>
+        <a href="/#shop">The cookbooks</a>
         <a href="/#how-it-works">Look inside</a>
         {bundles && <a href="/#bundles">The whole collection</a>}
         <a href="/#faq">Good to know</a>

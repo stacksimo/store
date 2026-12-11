@@ -3,9 +3,10 @@ import { formatPrice, type Listing } from './catalog'
 import { AddToBag } from './Bag'
 import { RecipePreview, ProductGallery } from './BookPreview'
 import { RecipeIndex, StickyPurchase } from './ProductControls'
+import { BookGrid } from './CookbookCatalog'
 import { Faq } from './Faq'
 
-export function BookFeature({ book }: { book: Listing }) {
+export function BookFeature({ book, related }: { book: Listing; related: Listing[] }) {
   const breakfast = book.slug === 'high-protein-weekday-breakfasts'
   const pasta = book.slug === 'pasta-for-two'
   return (
@@ -20,7 +21,7 @@ export function BookFeature({ book }: { book: Listing }) {
         <section className="buyer-product-hero">
           <div className="buyer-product-title">
             <h1>{book.title}</h1>
-            <p className="book-one-liner">{book.description.split('. ')[0]}.</p>
+            <p className="book-one-liner">{pasta ? 'Tomato sauces, herb pestos and pasta bakes.' : book.description.split('. ')[0] + '.'}</p>
             <div className="product-top-facts">
               <strong>{formatPrice(book.price)}</strong>
               <span>
@@ -51,6 +52,7 @@ export function BookFeature({ book }: { book: Listing }) {
                     </div>
                   ))}
                 </div>
+                {pasta && <p className="fit-footnote">Some recipes use an oven or food processor.</p>}
                 <details className="ingredient-fit">
                   <summary>
                     Ingredients &amp; equipment <span>＋</span>
@@ -91,6 +93,7 @@ export function BookFeature({ book }: { book: Listing }) {
               </article>
             ))}
           </div>
+          {pasta && <p className="fit-footnote">Times are estimates.</p>}
         </section>
       )}
       <nav className="product-tabs" aria-label="Cookbook details">
@@ -116,7 +119,9 @@ export function BookFeature({ book }: { book: Listing }) {
                   <img src={(pasta ? '/cookbook-art/pasta/step' : '/cookbook-art/breakfast/step') + (i + 1) + '.webp'} alt="" />
                   <figcaption>
                     <span>0{i + 1}</span>
-                    <strong>{step}</strong>
+                    <div><strong>{step}</strong>
+                      {pasta && <p>{['Bring the water to a boil and stir in the salt.', 'Reserve a little cooking water before draining.', 'Cook the sliced fennel in oil until the edges turn golden.'][i]}</p>}
+                    </div>
                   </figcaption>
                 </figure>
               ))}
@@ -129,6 +134,10 @@ export function BookFeature({ book }: { book: Listing }) {
         </section>
       )}
       <Faq />
+      {related.length > 0 && <section className="wrap section related">
+        <div className="section-head"><h2>Find your next favorite.</h2></div>
+        <BookGrid books={related} />
+      </section>}
       <StickyPurchase book={book} />
     </article>
   )

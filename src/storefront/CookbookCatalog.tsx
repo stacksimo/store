@@ -64,11 +64,18 @@ export function Catalog({ books }: { books: Listing[] }) {
       <p className="catalog-results" role="status">
         {visible.length} {visible.length === 1 ? 'cookbook' : 'cookbooks'}
       </p>
+      <BookGrid books={visible} />
+    </section>
+  )
+}
+
+export function BookGrid({ books }: { books: Listing[] }) {
+  return (
       <div className="product-grid">
-        {visible.map((book) => (
+        {books.map((book) => (
           <article className="product-card illustrated-card" key={book.slug}>
             <div className="product-image">
-              <Link href={'/cookbooks/' + book.slug}>
+              <Link aria-label={'Explore ' + book.title} href={'/cookbooks/' + book.slug}>
                 <Image src={book.image} alt="" width={480} height={590} />
               </Link>
             </div>
@@ -83,6 +90,5 @@ export function Catalog({ books }: { books: Listing[] }) {
           </article>
         ))}
       </div>
-    </section>
   )
 }

@@ -135,8 +135,10 @@ export function ProductGallery({ book }: { book: Listing }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const pages = book.gallery.length ? book.gallery : [{ url: book.image, alt: book.title }]
   const page = pages[selected]
+  const labels = book.slug === 'pasta-for-two' ? ['Cookbook', 'Ingredients', 'Steps 1–3', 'Steps 4–6', 'PDF cover', 'The recipe'] : []
+  const label = (i: number) => labels[i] ?? pages[i].alt
   return (
-    <div className="cookbook-gallery">
+    <section className="cookbook-gallery" aria-label={book.title + " product gallery"}>
       <button
         className="cookbook-gallery-stage"
         aria-label="Enlarge selected product image"
@@ -154,12 +156,12 @@ export function ProductGallery({ book }: { book: Listing }) {
         {pages.map((p, i) => (
           <button
             key={p.url}
-            aria-label={'Show ' + p.alt}
+            aria-label={'Show ' + label(i)}
             aria-pressed={i === selected}
             onClick={() => setSelected(i)}
           >
             <img src={p.url} alt="" />
-            <span>{p.alt}</span>
+            <span>{label(i)}</span>
           </button>
         ))}
       </div>
@@ -185,6 +187,6 @@ export function ProductGallery({ book }: { book: Listing }) {
           <img src={page.url} alt={page.alt} />
         </div>
       </dialog>
-    </div>
+    </section>
   )
 }
