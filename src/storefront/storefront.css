@@ -519,3 +519,19 @@ body {
   max-width: 100%;
   height: auto;
 }
+.breakfast-hero { display:grid; grid-template-columns: 0.95fr 1.05fr; align-items:center; gap:5%; padding-block:clamp(2.5rem,7vw,7rem); }
+.breakfast-feature h1,.breakfast-feature h2 { font-family:var(--cook-serif); line-height:1; letter-spacing:-.055em; }
+.breakfast-feature h1 { font-size:clamp(3rem,6vw,6.5rem); margin:1rem 0 1.25rem; }
+.breakfast-feature h2 { font-size:clamp(2.6rem,5vw,5rem); margin-bottom:1.25rem; }
+.breakfast-hero p:not(.cookbook-eyebrow),.breakfast-order p { max-width:46ch; line-height:1.6; }
+.breakfast-actions { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; margin-top:1.5rem; }
+.breakfast-cover { position:relative; display:grid; place-items:center; isolation:isolate; background:var(--cook-soft); border-radius:48% 48% 1rem 1rem; aspect-ratio:1.12; }
+.breakfast-book { width:45%; transform:rotate(-7deg) translateX(-35%); box-shadow:.4rem .7rem 1.4rem #26203644; }
+.breakfast-food { position:absolute; width:53%; right:5%; bottom:13%; transform:rotate(7deg); box-shadow:.2rem .5rem 1rem #26203630; }
+.breakfast-pages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem 1.4rem; }
+.breakfast-pages figure { margin:0; }
+.breakfast-pages a { display:grid; place-items:center; padding:8%; background:var(--cook-peach); border-radius:1rem; }
+.breakfast-pages img { width:100%; aspect-ratio:.72; object-fit:contain; }
+.breakfast-pages figcaption { margin-top:.7rem; font-weight:600; }
+.breakfast-order { border-top:1px solid var(--cook-rule); }
+@media(max-width:760px){.breakfast-hero{grid-template-columns:1fr;gap:2rem}.breakfast-cover{max-width:28rem;width:100%;margin:auto}.breakfast-pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .7rem}}

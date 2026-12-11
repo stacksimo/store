@@ -7,6 +7,7 @@ import { getCatalog } from './getCatalog'
 
 
 import { AddToBag } from './Bag'
+import { BookFeature } from './BookFeature'
 
 export async function StorefrontDetail({ slug, bundle = false }: { slug: string; bundle?: boolean }) {
   const { bundles, cookbooks } = await getCatalog()
@@ -14,6 +15,7 @@ export async function StorefrontDetail({ slug, bundle = false }: { slug: string;
   const collection = bundle ? bundles.find((item) => item.slug === slug) : undefined
   const listing = book ?? collection
   if (!listing) notFound()
+  if (book && book.gallery.length > 1) return <BookFeature book={book} />
 
   const checkoutUrl = listing.checkout
 

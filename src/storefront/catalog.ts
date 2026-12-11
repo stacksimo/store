@@ -4,6 +4,7 @@ export type Listing = {
   slug: string
   title: string
   image: string
+  gallery: { url: string; alt: string }[]
   price: number
   description: string
   categories: string[]

@@ -27,6 +27,7 @@ function listing(product: CatalogProduct): Listing {
     title: product.title,
     price: product.priceInUSD ?? 0,
     image: (typeof image === 'object' && image?.url) || '/cookbook-mark.svg',
+    gallery: (product.gallery ?? []).flatMap(({image}) => typeof image === 'object' && image?.url ? [{url: image.url, alt: image.alt}] : []),
     description: plainText(product.description?.root),
     recipes: (product.includedRecipes ?? '').split('\n').map(s => s.trim()).filter(Boolean),
     categories: (product.categories ?? []).flatMap(c => typeof c === 'object' ? [c.title] : []),
