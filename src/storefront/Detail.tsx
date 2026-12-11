@@ -1,0 +1,86 @@
+import { ArrowLeft } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { bundles, cookbooks, formatPrice } from './catalog'
+
+import { gumroadCheckoutUrl } from './gumroad'
+
+export function StorefrontDetail({ slug, bundle = false }: { slug: string; bundle?: boolean }) {
+  const book = bundle ? undefined : cookbooks.find((item) => item.slug === slug)
+  const collection = bundle ? bundles.find((item) => item.slug === slug) : undefined
+  const listing = book ?? collection
+  if (!listing) notFound()
+
+  const checkoutUrl = gumroadCheckoutUrl(slug)
+
+  return (
+    <div className="cookbook-wrap cookbook-section">
+      <Link className="cookbook-text-link" href={bundle ? '/#bundles' : '/#shop'}>
+        <ArrowLeft size={17} aria-hidden="true" /> {bundle ? 'All bundles' : 'All cookbooks'}
+      </Link>
+      <section className="cookbook-feature cookbook-detail">
+        {book ? (
+          <div className="cookbook-cover">
+            <Image src={book.image} alt={book.title + ' cover'} width={550} height={690} />
+          </div>
+        ) : (
+          <div className="cookbook-bundle-art">
+            {collection?.books.slice(0, 3).map((item) => (
+              <Image key={item.slug} src={item.image} alt={item.title} width={160} height={220} />
+            ))}
+          </div>
+        )}
+        <div>
+          <p className="cookbook-eyebrow">
+            {bundle ? 'Cookbook bundle' : 'Illustrated digital cookbook'}
+          </p>
+          <h1>{listing.title}</h1>
+          <p>{listing.description}</p>
+          <p className="cookbook-detail-price">{formatPrice(listing.price)}</p>
+          {checkoutUrl ? (
+            <a className="cookbook-button" href={checkoutUrl}>
+              Buy on Gumroad
+            </a>
+          ) : (
+            <p role="status">Currently unavailable for purchase.</p>
+          )}
+        </div>
+      </section>
+      {book?.recipes && (
+        <section className="cookbook-section">
+          <h2>On the menu.</h2>
+          <ul className="cookbook-recipe-list">
+            {book.recipes.map((recipe) => (
+              <li key={recipe}>{recipe}</li>
+            ))}
+          </ul>
+          <Image
+            className="cookbook-recipe-sample"
+            src="/cookbook-art/ingredients.webp"
+            alt="Illustrated ingredients for creamy tomato rigatoni"
+            width={460}
+            height={620}
+          />
+        </section>
+      )}
+      {collection && (
+        <section className="cookbook-section">
+          <h2>Inside the bundle.</h2>
+          <ul className="cookbook-grid">
+            {collection.books.map((item) => (
+              <li key={item.slug}>
+                <Link href={'/cookbooks/' + item.slug}>
+                  <div className="cookbook-cover">
+                    <Image src={item.image} alt="" width={340} height={450} />
+                  </div>
+                  <h3>{item.title}</h3>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  )
+}

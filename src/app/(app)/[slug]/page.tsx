@@ -21,6 +21,7 @@ type Args = {
 export default async function Page({ params }: Args) {
   const { slug = 'home' } = await params
 
+  const { isEnabled: draftModeEnabled } = await draftMode()
   let page = await queryPageBySlug({
     slug,
   })
@@ -28,6 +29,15 @@ export default async function Page({ params }: Args) {
   // Remove this code once your website is seeded
   if (!page && slug === 'home') {
     page = homeStaticData() as Page
+  }
+
+  if (!page && slug === 'privacy' && !draftModeEnabled) {
+    return (
+      <article className="cookbook-wrap cookbook-section cookbook-prose">
+        <h1>Privacy.</h1>
+        <p>The storefront privacy notice is being prepared.</p>
+      </article>
+    )
   }
 
   if (!page) {
