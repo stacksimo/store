@@ -1,0 +1,521 @@
+@font-face {
+  font-family: Cookbook Sans;
+  src: url('/cookbook-art/sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cookbook Serif;
+  src: url('/cookbook-art/serif.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root,
+[data-theme='dark'] {
+  --cook-paper: #faf7f1;
+  --cook-ink: #27273b;
+  --cook-brand: #583c79;
+  --cook-on-brand: #fffaf5;
+  --cook-soft: #e7e1ef;
+  --cook-peach: #f1e7db;
+  --cook-rule: #dfd6e4;
+  --cook-muted: #625b68;
+  --cook-serif: 'Cookbook Serif', Georgia, serif;
+  --cook-sans: 'Cookbook Sans', Arial, sans-serif;
+  --background: var(--cook-paper);
+  --foreground: var(--cook-ink);
+  --primary: var(--cook-brand);
+  --primary-foreground: var(--cook-on-brand);
+  --border: var(--cook-rule);
+  --ring: var(--cook-brand);
+}
+
+body {
+  background: var(--cook-paper);
+  color: var(--cook-ink);
+  font-family: var(--cook-sans);
+}
+.cookbook-wrap {
+  width: min(100% - clamp(36px, 7.6vw, 112px), 1340px);
+  margin-inline: auto;
+}
+.cookbook-skip {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 60;
+  background: var(--cook-paper);
+  padding: 0.75rem;
+}
+.cookbook-skip:focus {
+  top: 0.5rem;
+}
+.cookbook-announcement {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--cook-brand);
+  color: var(--cook-on-brand);
+  padding: 0.46rem 1rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 650;
+}
+.cookbook-announcement a {
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.cookbook-header {
+  border-bottom: 1px solid var(--cook-rule);
+}
+.cookbook-nav-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 2rem;
+  min-height: 84px;
+}
+.cookbook-wordmark {
+  font-family: var(--cook-serif);
+  font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+  letter-spacing: -0.075em;
+  color: var(--cook-brand);
+  white-space: nowrap;
+  line-height: 1;
+}
+.cookbook-wordmark sup {
+  font-family: var(--cook-sans);
+  font-size: 0.32em;
+  letter-spacing: 0;
+  margin-left: 0.35em;
+  vertical-align: super;
+}
+.cookbook-nav-row nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.85rem;
+  font-size: 0.89rem;
+}
+.cookbook-nav-row nav a:hover,
+.cookbook-footer nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.cookbook-bag-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.cookbook-bag-count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.2rem;
+  border-radius: 20px;
+  border: 1px solid var(--cook-rule);
+  font-size: 0.73rem;
+}
+.cookbook-hero {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: 2rem;
+  align-items: center;
+  padding-block: clamp(42px, 5.2vw, 83px);
+}
+.cookbook-hero h1,
+.cookbook-section h1 {
+  font-family: var(--cook-serif);
+  font-weight: 400;
+  font-size: clamp(3.7rem, 7vw, 6.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+.cookbook-hero h1 em {
+  color: var(--cook-brand);
+  font-weight: inherit;
+}
+.cookbook-hero-copy p {
+  margin: 1.6rem 0 1.7rem;
+  max-width: 25rem;
+  color: var(--cook-muted);
+  line-height: 1.6;
+}
+.cookbook-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  background: var(--cook-brand);
+  color: var(--cook-on-brand);
+  padding: 0.83rem 1.45rem;
+  border-radius: 0.35rem;
+  font-weight: 680;
+  font-size: 0.9rem;
+  min-height: 48px;
+}
+.cookbook-button:hover {
+  filter: brightness(1.12);
+}
+.cookbook-hero-art {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.26;
+  isolation: isolate;
+}
+.cookbook-hero-shape {
+  position: absolute;
+  inset: 0 2% 6% 4%;
+  border-radius: 48% 48% 2% 2%;
+  background: var(--cook-soft);
+  z-index: -1;
+}
+.cookbook-hero-art img {
+  position: absolute;
+  object-fit: cover;
+  height: auto;
+  box-shadow: 0 18px 34px rgba(38, 28, 43, 0.14);
+}
+.cookbook-hero-art img:nth-of-type(1) {
+  width: 37%;
+  left: 2%;
+  top: 15%;
+  rotate: -11deg;
+}
+.cookbook-hero-art img:nth-of-type(2) {
+  width: 48%;
+  left: 27%;
+  top: -2%;
+  rotate: 5deg;
+}
+.cookbook-hero-art img:nth-of-type(3) {
+  width: 32%;
+  right: 0;
+  bottom: 1%;
+  rotate: 13deg;
+}
+.cookbook-section {
+  padding-block: clamp(40px, 6.5vw, 96px);
+  scroll-margin-top: 1rem;
+}
+.cookbook-section h2,
+.cookbook-preview h2 {
+  font-family: var(--cook-serif);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-size: clamp(2.6rem, 5.15vw, 5.25rem);
+  margin-bottom: clamp(1rem, 3vw, 2.4rem);
+}
+.cookbook-tools {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.65rem;
+}
+.cookbook-tools fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cookbook-tools button,
+.cookbook-tools select {
+  appearance: auto;
+  min-height: 40px;
+  padding: 0.52rem 0.92rem;
+  color: var(--cook-ink);
+  border: 1px solid var(--cook-rule);
+  border-radius: 2rem;
+  cursor: pointer;
+  font-size: 0.83rem;
+}
+.cookbook-tools select {
+  border-radius: 0.35rem;
+}
+.cookbook-tools button[aria-pressed='true'] {
+  background: var(--cook-brand);
+  color: var(--cook-on-brand);
+  border-color: var(--cook-brand);
+}
+.cookbook-result {
+  color: var(--cook-muted);
+  margin-block: 1.1rem;
+  font-size: 0.83rem;
+}
+.cookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.35rem;
+}
+.cookbook-cover {
+  display: grid;
+  place-items: center;
+  background: var(--cook-soft);
+  overflow: hidden;
+  padding: 8%;
+  aspect-ratio: 1.12;
+}
+.cookbook-cover img {
+  max-height: 100%;
+  min-height: 0;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgba(40, 30, 35, 0.16));
+}
+.cookbook-grid li:nth-child(3n + 2) .cookbook-cover {
+  background: var(--cook-peach);
+}
+.cookbook-card-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-block: 0.85rem 0.35rem;
+}
+.cookbook-card-caption h3,
+.cookbook-grid h3 {
+  font-family: var(--cook-serif);
+  font-size: clamp(1.35rem, 2.3vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+.cookbook-card-caption span {
+  white-space: nowrap;
+}
+.cookbook-preview {
+  background: var(--cook-soft);
+}
+.cookbook-feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.6rem, 6vw, 5rem);
+}
+.cookbook-preview .cookbook-feature {
+  padding-block: clamp(2rem, 6vw, 5.5rem);
+}
+.cookbook-phone {
+  margin-inline: auto;
+  display: block;
+  width: min(56%, 290px);
+  border: 7px solid var(--cook-ink);
+  border-radius: 2.15rem;
+  rotate: -6deg;
+  overflow: hidden;
+  box-shadow: 0 18px 24px #211b3827;
+}
+.cookbook-phone img {
+  width: 100%;
+  height: auto;
+}
+.cookbook-bundles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.cookbook-bundles article {
+  border: 1px solid var(--cook-rule);
+}
+.cookbook-bundle-art {
+  min-height: 15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--cook-soft);
+  overflow: hidden;
+}
+.cookbook-bundle-art img {
+  width: min(29%, 150px);
+  height: auto;
+  filter: drop-shadow(0 9px 8px #271a382c);
+}
+.cookbook-bundle-art img:first-child {
+  rotate: -10deg;
+}
+.cookbook-bundle-art img:last-child {
+  rotate: 10deg;
+}
+.cookbook-bundle-copy {
+  padding: 0 1.3rem 1.2rem;
+}
+.cookbook-bundle-copy p,
+.cookbook-free p,
+.cookbook-detail p,
+.cookbook-prose p {
+  color: var(--cook-muted);
+  margin-block: 0.65rem;
+  line-height: 1.65;
+}
+.cookbook-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--cook-brand);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.cookbook-free {
+  background: var(--cook-peach);
+  padding: clamp(1.4rem, 6vw, 5rem);
+}
+.cookbook-free img {
+  max-height: 400px;
+  width: auto;
+  margin: auto;
+}
+.cookbook-eyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+}
+.cookbook-faq {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.5rem;
+}
+.cookbook-faq details {
+  border-top: 1px solid var(--cook-rule);
+}
+.cookbook-faq details:last-child {
+  border-bottom: 1px solid var(--cook-rule);
+}
+.cookbook-faq summary {
+  cursor: pointer;
+  min-height: 50px;
+  padding: 0.85rem 0;
+}
+.cookbook-faq details p {
+  padding: 0 0.8rem 1rem;
+  color: var(--cook-muted);
+}
+.cookbook-footer {
+  padding-block: 3.5rem 1.5rem;
+  background: var(--cook-brand);
+  color: var(--cook-on-brand);
+}
+.cookbook-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 1.5rem;
+}
+.cookbook-footer .cookbook-wordmark {
+  color: inherit;
+}
+.cookbook-footer p {
+  margin-top: 0.8rem;
+}
+.cookbook-footer nav {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+}
+.cookbook-footer-note {
+  border-top: 1px solid #ffffff4d;
+  padding-top: 1.2rem;
+  margin-top: 2rem !important;
+  font-size: 0.8rem;
+}
+.cookbook-detail {
+  margin-top: 1.5rem;
+}
+.cookbook-detail h1,
+.cookbook-prose h1,
+.cookbook-free h1 {
+  font-size: clamp(3rem, 6vw, 5.8rem);
+}
+.cookbook-detail-price {
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+.cookbook-prose {
+  max-width: 75ch;
+}
+.cookbook-prose h2 {
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.cookbook-recipe-list {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  list-style: disc inside;
+}
+
+@media (max-width: 760px) {
+  .cookbook-nav-row {
+    gap: 0.4rem 1rem;
+    grid-template-columns: 1fr auto;
+    padding-block: 0.8rem;
+  }
+  .cookbook-nav-row nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 0.55rem 1.2rem;
+    font-size: 0.82rem;
+  }
+  .cookbook-hero {
+    grid-template-columns: 1fr;
+    padding-top: 2.6rem;
+  }
+  .cookbook-hero h1 {
+    font-size: clamp(3.5rem, 12vw, 5.5rem);
+  }
+  .cookbook-hero-art {
+    max-width: 530px;
+    margin-inline: auto;
+  }
+  .cookbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 0.75rem;
+  }
+  .cookbook-faq,
+  .cookbook-feature {
+    grid-template-columns: 1fr;
+  }
+  .cookbook-bundles {
+    grid-template-columns: 1fr;
+  }
+  .cookbook-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cookbook-footer-grid > div {
+    grid-column: 1 / -1;
+  }
+  .cookbook-desktop-break {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .cookbook-announcement {
+    gap: 0.35rem;
+    font-size: 0.63rem;
+    padding-inline: 0.35rem;
+  }
+  .cookbook-card-caption {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.cookbook-recipe-sample {
+  max-width: 100%;
+  height: auto;
+}

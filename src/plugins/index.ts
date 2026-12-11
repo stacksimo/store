@@ -1,3 +1,4 @@
+import { storeName } from '@/storefront/catalog'
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { APIError } from 'payload'
@@ -28,7 +29,7 @@ const paymentsUnavailable = async () => {
 }
 
 const generateTitle: GenerateTitle<Product | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Payload Ecommerce Template` : 'Payload Ecommerce Template'
+  return doc?.title ? `${doc.title} | ${storeName}` : storeName
 }
 
 const generateURL: GenerateURL<Product | Page> = ({ doc }) => {

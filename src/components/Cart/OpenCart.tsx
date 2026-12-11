@@ -1,31 +1,23 @@
-import { Button } from '@/components/ui/button'
-import clsx from 'clsx'
-import { ShoppingCart } from 'lucide-react'
-import React from 'react'
+import { ShoppingBag } from 'lucide-react'
+import { forwardRef, type ButtonHTMLAttributes } from 'react'
 
-export function OpenCartButton({
-  className,
-  quantity,
-  ...rest
-}: {
-  className?: string
-  quantity?: number
-}) {
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & { quantity?: number }
+
+export const OpenCartButton = forwardRef<HTMLButtonElement, Props>(function OpenCartButton(
+  { quantity = 0, className = '', ...props },
+  ref,
+) {
   return (
-    <Button
-      variant="nav"
-      size="clear"
-      className="navLink relative items-end hover:cursor-pointer"
-      {...rest}
+    <button
+      ref={ref}
+      type="button"
+      aria-label={'Open shopping bag, ' + quantity + ' items'}
+      {...props}
+      className={'cookbook-bag-button ' + className}
     >
-      <span>Cart</span>
-
-      {quantity ? (
-        <>
-          <span>•</span>
-          <span>{quantity}</span>
-        </>
-      ) : null}
-    </Button>
+      <ShoppingBag size={19} aria-hidden="true" />
+      <span>Bag</span>
+      <span className="cookbook-bag-count">{quantity}</span>
+    </button>
   )
-}
+})

@@ -4,6 +4,10 @@ import { redirects } from './redirects'
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  // Use one worker during Windows builds to avoid locking the shared local SQLite database.
+  ...(process.platform === 'win32' && process.env.PAYLOAD_BUILD_LOCAL_D1 === 'true'
+    ? { experimental: { cpus: 1 } }
+    : {}),
   env: {
     NEXT_PUBLIC_SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
   },

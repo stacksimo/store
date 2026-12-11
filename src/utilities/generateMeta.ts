@@ -1,3 +1,4 @@
+import { storeName } from '@/storefront/catalog'
 import type { Metadata } from 'next'
 
 import type { Page, Product } from '../payload-types'
@@ -28,9 +29,9 @@ export const generateMeta = async (args: { doc: Page | Product }): Promise<Metad
             },
           ]
         : undefined,
-      title: doc?.meta?.title || doc?.title || 'Payload Ecommerce Template',
+      title: doc?.meta?.title || doc?.title || storeName,
       url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
     }),
-    title: doc?.meta?.title || doc?.title || 'Payload Ecommerce Template',
+    title: doc?.meta?.title || doc?.title || storeName,
   }
 }

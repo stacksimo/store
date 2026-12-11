@@ -1,10 +1,31 @@
-import { getCachedGlobal } from '@/utilities/getGlobals'
+import Link from 'next/link'
+import { storeName } from '@/storefront/catalog'
+import { CookbookBag } from '@/storefront/Bag'
 
-import './index.css'
-import { HeaderClient } from './index.client'
-
-export async function Header() {
-  const header = await getCachedGlobal('header', 1)()
-
-  return <HeaderClient header={header} />
+export function Header() {
+  return (
+    <>
+      <a className="cookbook-skip" href="#main">
+        Skip to content
+      </a>
+      <div className="cookbook-announcement">
+        Illustrated digital cookbooks <span aria-hidden="true">✳</span>{' '}
+        <Link href="/preview-details">PDFs to keep · No subscription</Link>
+      </div>
+      <header className="cookbook-header">
+        <div className="cookbook-wrap cookbook-nav-row">
+          <Link className="cookbook-wordmark" href="/" aria-label={storeName + ' home'}>
+            {storeName}
+            <sup aria-hidden="true">✳</sup>
+          </Link>
+          <nav aria-label="Main navigation">
+            <Link href="/#shop">The cookbooks</Link>
+            <Link href="/#how-it-works">Look inside</Link>
+            <Link href="/#bundles">The whole collection</Link>
+          </nav>
+          <CookbookBag />
+        </div>
+      </header>
+    </>
+  )
 }

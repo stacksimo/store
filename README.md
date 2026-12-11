@@ -21,7 +21,7 @@ pnpm dev
 
 - Open [localhost:3000/admin](http://localhost:3000/admin) and create the first admin.
 - In **Products**, publish a product with a price and positive inventory. Upload product images in **Media**. Published products appear at [localhost:3000/shop](http://localhost:3000/shop).
-- To edit the homepage, publish a **Pages** document with slug `home`. Edit navigation in the **Header** and **Footer** globals. Customize the theme in `src/app/(app)/globals.css` and the storefront in `src/app/(app)` and `src/components`.
+- See **Cookbook storefront** below for the homepage, catalog, navigation, and theme entry points.
 
 The dev admin has a demo seed button. It **replaces** demo-related data; use only with a disposable local database. It is disabled in production.
 
@@ -58,3 +58,9 @@ Browsing and carts work without Stripe; checkout displays an unavailable message
 ### Costs
 
 Hosting can fit within Workers, D1, and R2 free allowances, but server rendering and admin requests may hit the [Workers Free per-request CPU limit](https://developers.cloudflare.com/workers/platform/limits/#cpu-time). Stripe charges payment processing fees. A custom domain is optional and may have a separate cost.
+
+## Cookbook storefront
+
+Set `NEXT_PUBLIC_STORE_NAME` to replace the working brand, Table & Thyme. The storefront palette is in `src/storefront/storefront.css`. The illustrated covers still contain the wordmark embedded in the source images.
+
+The storefront catalog and display prices are defined in src/storefront/catalog.ts. Keep the displayed prices in sync with Gumroad. Add the public Gumroad URL for each cookbook, bundle, and the free sample to src/storefront/gumroad.ts. The storefront links directly to Gumroad checkout for configured products. Upload the PDFs to the corresponding Gumroad products for receipt and download delivery.
