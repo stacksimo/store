@@ -2,7 +2,8 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Catalog } from '@/storefront/CookbookCatalog'
-import { bundles, cookbooks, formatPrice, storeName } from '@/storefront/catalog'
+import { getCatalog } from '@/storefront/getCatalog'
+import { formatPrice, storeName } from '@/storefront/catalog'
 
 export const metadata = {
   title: storeName + ' | Less scrolling. More cooking.',
@@ -38,7 +39,9 @@ const faq = [
   ],
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { cookbooks, bundles, sample } = await getCatalog()
+  const preview = cookbooks.find(book => book.slug === 'pasta-please') ?? cookbooks[0]
   return (
     <>
       <section className="cookbook-wrap cookbook-hero" aria-labelledby="cookbook-title">
@@ -62,7 +65,7 @@ export default function HomePage() {
           aria-label="Explore our illustrated cookbooks"
         >
           <div aria-hidden="true" className="cookbook-hero-shape" />
-          {[cookbooks[1], cookbooks[0], cookbooks[6]].map((book) => (
+          {[...new Set([cookbooks[1], cookbooks[0], cookbooks[6]].filter(Boolean))].map((book) => (
             <Image
               key={book.slug}
               src={book.image}
@@ -75,7 +78,7 @@ export default function HomePage() {
         </a>
       </section>
       <Catalog books={cookbooks} />
-      <section id="how-it-works" className="cookbook-preview">
+      {preview && <section id="how-it-works" className="cookbook-preview">
         <div className="cookbook-wrap cookbook-feature">
           <div>
             <h2>
@@ -83,17 +86,17 @@ export default function HomePage() {
               <br />
               On your phone.
             </h2>
-            <Link className="cookbook-button" href="/cookbooks/pasta-please">
+            <Link className="cookbook-button" href={'/cookbooks/' + preview.slug}>
               Take a look inside <ArrowRight size={20} aria-hidden="true" />
             </Link>
           </div>
           <Link
-            href="/cookbooks/pasta-please"
+            href={'/cookbooks/' + preview.slug}
             className="cookbook-phone"
-            aria-label="Look inside Pasta, Please."
+            aria-label={'Look inside ' + preview.title}
           >
             <Image
-              src="/cookbook-art/ingredients.webp"
+              src={preview.slug === 'pasta-please' ? '/cookbook-art/ingredients.webp' : preview.image}
               alt="Illustrated ingredient page"
               width={420}
               height={640}
@@ -101,6 +104,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+      }
       <section id="bundles" className="cookbook-wrap cookbook-section">
         <h2>Good together.</h2>
         <div className="cookbook-bundles">
@@ -139,10 +143,10 @@ export default function HomePage() {
           })}
         </div>
       </section>
-      <section id="free-cookbook" className="cookbook-wrap cookbook-section">
+      {sample && <section id="free-cookbook" className="cookbook-wrap cookbook-section">
         <div className="cookbook-feature cookbook-free">
           <Link href="/free-cookbook" aria-label="Explore the free cookbook">
-            <Image src="/cookbook-art/free.webp" alt="" width={440} height={560} />
+            <Image src={sample.image} alt="" width={440} height={560} />
           </Link>
           <div>
             <p className="cookbook-eyebrow">A little something from our kitchen</p>
@@ -152,8 +156,7 @@ export default function HomePage() {
               on us.
             </h2>
             <p>
-              Meet your next “I made that.” Get a taste of {storeName} with recipes from across the
-              collection.
+              Meet your next “I made that.” {sample.description}
             </p>
             <p>Pictured ingredients. Illustrated steps. A PDF to keep.</p>
             <Link className="cookbook-text-link" href="/free-cookbook">
@@ -162,6 +165,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      }
       <section id="faq" className="cookbook-wrap cookbook-section cookbook-faq">
         <h2>Good to know.</h2>
         <div>

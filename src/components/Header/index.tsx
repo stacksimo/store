@@ -2,7 +2,10 @@ import Link from 'next/link'
 import { storeName } from '@/storefront/catalog'
 import { CookbookBag } from '@/storefront/Bag'
 
-export function Header() {
+import { getCatalog } from '@/storefront/getCatalog'
+
+export async function Header() {
+  const { cookbooks, bundles } = await getCatalog()
   return (
     <>
       <a className="cookbook-skip" href="#main">
@@ -23,7 +26,7 @@ export function Header() {
             <Link href="/#how-it-works">Look inside</Link>
             <Link href="/#bundles">The whole collection</Link>
           </nav>
-          <CookbookBag />
+          <CookbookBag listings={[...cookbooks, ...bundles]} />
         </div>
       </header>
     </>

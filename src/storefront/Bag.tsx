@@ -3,10 +3,10 @@
 import { useSyncExternalStore } from 'react'
 import { OpenCartButton } from '@/components/Cart/OpenCart'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { bundles, cookbooks, formatPrice } from './catalog'
-import { gumroadCheckoutUrl } from './gumroad'
+import { type Listing, formatPrice } from './catalog'
 
-const listings = [...cookbooks, ...bundles]
+
+
 const storageKey = 'cookbook-bag-v1'
 let memory = ''
 
@@ -25,7 +25,7 @@ function subscribe(update: () => void) {
 
 function useBag() {
   const value = useSyncExternalStore(subscribe, snapshot, () => '')
-  return listings.filter(item => value.split(',').includes(item.slug))
+  return value.split(',').filter(Boolean)
 }
 
 function changeBag(slug: string, add: boolean) {
@@ -38,14 +38,15 @@ function changeBag(slug: string, add: boolean) {
 }
 
 export function AddToBag({ slug }: { slug: string }) {
-  const added = useBag().some(item => item.slug === slug)
+  const added = useBag().includes(slug)
   return <button className="cookbook-button" disabled={added} onClick={() => changeBag(slug, true)}>
     {added ? 'Added to bag' : 'Add to bag'}
   </button>
 }
 
-export function CookbookBag() {
-  const items = useBag()
+export function CookbookBag({listings}: {listings: Listing[]}) {
+  const slugs = useBag()
+  const items = listings.filter(item => slugs.includes(item.slug))
   return <Sheet>
     <SheetTrigger asChild><OpenCartButton quantity={items.length} /></SheetTrigger>
     <SheetContent className="overflow-y-auto p-6">
@@ -54,7 +55,7 @@ export function CookbookBag() {
         <SheetDescription>{items.length ? 'Your selected cookbooks and bundles.' : 'Your bag is empty.'}</SheetDescription>
       </SheetHeader>
       <ul>{items.map(item => {
-        const checkout = gumroadCheckoutUrl(item.slug)
+        const checkout = item.checkout
         return <li key={item.slug} className="border-b py-4">
           <strong>{item.title}</strong> · {formatPrice(item.price)}
           <div><button className="underline" onClick={() => changeBag(item.slug, false)} aria-label={'Remove ' + item.title}>Remove</button></div>
@@ -62,7 +63,7 @@ export function CookbookBag() {
         </li>
       })}</ul>
       {items.length > 0 && <p className="py-4">Subtotal {formatPrice(items.reduce((sum, item) => sum + item.price, 0))}</p>}
-      {items.some(item => !gumroadCheckoutUrl(item.slug)) && <p>Checkout is coming soon for these titles.</p>}
+      {items.some(item => !item.checkout) && <p>Checkout is coming soon for these titles.</p>}
     </SheetContent>
   </Sheet>
 }

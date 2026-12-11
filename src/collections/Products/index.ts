@@ -24,7 +24,7 @@ export const ProductsCollection: CollectionOverride = ({ defaultCollection }) =>
   ...defaultCollection,
   admin: {
     ...defaultCollection?.admin,
-    defaultColumns: ['title', 'enableVariants', '_status', 'variants.variants'],
+    defaultColumns: ['title', 'storefrontKind', 'priceInUSD', '_status'],
     livePreview: {
       url: ({ data, req }) =>
         generatePreviewPath({
@@ -56,6 +56,24 @@ export const ProductsCollection: CollectionOverride = ({ defaultCollection }) =>
   fields: [
     { name: 'title', type: 'text', required: true },
     {
+      name: 'storefrontKind', type: 'select', label: 'Storefront section', defaultValue: 'cookbook',
+      options: [{ label: 'Cookbook', value: 'cookbook' }, { label: 'Bundle', value: 'bundle' }, { label: 'Free sample', value: 'sample' }],
+      admin: { description: 'Published products appear in this section of your storefront. For a bundle, choose its books under Product Details → Related Products.' },
+    },
+    {
+      name: 'gumroadURL', type: 'text', label: 'Gumroad product link',
+      validate: (value: string | null | undefined) => {
+        if (!value) return true
+        try {
+          const link = new URL(value)
+          if (link.protocol === 'https:' && !link.username && !link.password && /(^|\.)gumroad\.com$/.test(link.hostname) && /^\/l\/[^/]+/.test(link.pathname)) return true
+        } catch {}
+        return 'Enter the public HTTPS Gumroad product link, including /l/ and the product name.'
+      },
+      admin: { description: 'Enables checkout. Set the same price on Gumroad and under Product Details.' },
+    },
+    { name: 'includedRecipes', type: 'textarea', label: 'Recipe names', admin: { description: 'Enter one recipe per line.' } },
+    {
       type: 'tabs',
       tabs: [
         {
@@ -80,7 +98,7 @@ export const ProductsCollection: CollectionOverride = ({ defaultCollection }) =>
             {
               name: 'gallery',
               type: 'array',
-              minRows: 1,
+              admin: { description: 'The first image is the storefront cover.' },
               fields: [
                 {
                   name: 'image',

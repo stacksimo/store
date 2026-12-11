@@ -2,18 +2,20 @@ import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { bundles, cookbooks, formatPrice } from './catalog'
+import { formatPrice } from './catalog'
+import { getCatalog } from './getCatalog'
 
-import { gumroadCheckoutUrl } from './gumroad'
+
 import { AddToBag } from './Bag'
 
-export function StorefrontDetail({ slug, bundle = false }: { slug: string; bundle?: boolean }) {
+export async function StorefrontDetail({ slug, bundle = false }: { slug: string; bundle?: boolean }) {
+  const { bundles, cookbooks } = await getCatalog()
   const book = bundle ? undefined : cookbooks.find((item) => item.slug === slug)
   const collection = bundle ? bundles.find((item) => item.slug === slug) : undefined
   const listing = book ?? collection
   if (!listing) notFound()
 
-  const checkoutUrl = gumroadCheckoutUrl(slug)
+  const checkoutUrl = listing.checkout
 
   return (
     <div className="cookbook-wrap cookbook-section">
@@ -49,7 +51,7 @@ export function StorefrontDetail({ slug, bundle = false }: { slug: string; bundl
           )}
         </div>
       </section>
-      {book?.recipes && (
+      {Boolean(book?.recipes.length) && book && (
         <section className="cookbook-section">
           <h2>On the menu.</h2>
           <ul className="cookbook-recipe-list">
@@ -57,13 +59,13 @@ export function StorefrontDetail({ slug, bundle = false }: { slug: string; bundl
               <li key={recipe}>{recipe}</li>
             ))}
           </ul>
-          <Image
+          {book.slug === 'pasta-please' && <Image
             className="cookbook-recipe-sample"
             src="/cookbook-art/ingredients.webp"
             alt="Illustrated ingredients for creamy tomato rigatoni"
             width={460}
             height={620}
-          />
+          />}
         </section>
       )}
       {collection && (

@@ -3,13 +3,14 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { categories, cookbooks, formatPrice } from './catalog'
+import { formatPrice, type Listing } from './catalog'
 
-export function Catalog({ books }: { books: typeof cookbooks }) {
+export function Catalog({ books }: { books: Listing[] }) {
   const [filters, setFilters] = useState<string[]>([])
   const [sort, setSort] = useState('featured')
 
-  const visible = books.filter((book) => !filters.length || filters.includes(book.category))
+  const categories = [...new Set(books.flatMap(book => book.categories))]
+  const visible = books.filter((book) => !filters.length || book.categories.some(category => filters.includes(category)))
   if (sort !== 'featured') {
     visible.sort((a, b) => (sort === 'ascending' ? a.price - b.price : b.price - a.price))
   }

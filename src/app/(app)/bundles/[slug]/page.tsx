@@ -1,10 +1,12 @@
 import { StorefrontDetail } from '@/storefront/Detail'
-import { bundles, storeName } from '@/storefront/catalog'
+import { getCatalog } from '@/storefront/getCatalog'
+import { storeName } from '@/storefront/catalog'
 
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
+  const { bundles } = await getCatalog()
   const bundle = bundles.find((item) => item.slug === slug)
   return { title: bundle ? bundle.title + ' | ' + storeName : storeName }
 }

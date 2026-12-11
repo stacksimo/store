@@ -267,6 +267,18 @@ export interface Order {
 export interface Product {
   id: number;
   title: string;
+  /**
+   * Published products appear in this section of your storefront. For a bundle, choose its books under Product Details → Related Products.
+   */
+  storefrontKind?: ('cookbook' | 'bundle' | 'sample') | null;
+  /**
+   * Enables checkout. Set the same price on Gumroad and under Product Details.
+   */
+  gumroadURL?: string | null;
+  /**
+   * Enter one recipe per line.
+   */
+  includedRecipes?: string | null;
   description?: {
     root: {
       type: string;
@@ -282,6 +294,9 @@ export interface Product {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * The first image is the storefront cover.
+   */
   gallery?:
     | {
         image: number | Media;
@@ -1599,6 +1614,9 @@ export interface VariantOptionsSelect<T extends boolean = true> {
  */
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
+  storefrontKind?: T;
+  gumroadURL?: T;
+  includedRecipes?: T;
   description?: T;
   gallery?:
     | T

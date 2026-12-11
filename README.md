@@ -63,4 +63,4 @@ Hosting can fit within Workers, D1, and R2 free allowances, but server rendering
 
 Set `NEXT_PUBLIC_STORE_NAME` to replace the working brand, Table & Thyme. The storefront palette is in `src/storefront/storefront.css`. The illustrated covers still contain the wordmark embedded in the source images.
 
-The storefront catalog and display prices are defined in src/storefront/catalog.ts. Keep the displayed prices in sync with Gumroad. Add the public Gumroad URL for each cookbook, bundle, and the free sample to src/storefront/gumroad.ts. The storefront links directly to Gumroad checkout for configured products. Upload the PDFs to the corresponding Gumroad products for receipt and download delivery.
+Manage the live catalog in Payload Admin under Products. Publish a cookbook or bundle to display it. The first gallery image is the cover, and Related Products selects the books in a bundle. Use the Gumroad product link field to enable checkout. Keep the USD price in sync with Gumroad and upload the downloadable PDF there.
