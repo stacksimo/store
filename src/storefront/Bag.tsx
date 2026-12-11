@@ -1,17 +1,19 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useRef, useEffect, useSyncExternalStore } from 'react'
 import { OpenCartButton } from '@/components/Cart/OpenCart'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { ShoppingBag } from 'lucide-react'
 import { type Listing, formatPrice } from './catalog'
-
-
 
 const storageKey = 'cookbook-bag-v1'
 let memory = ''
 
 function snapshot() {
-  try { return localStorage.getItem(storageKey) ?? memory } catch { return memory }
+  try {
+    return localStorage.getItem(storageKey) ?? memory
+  } catch {
+    return memory
+  }
 }
 
 function subscribe(update: () => void) {
@@ -33,43 +35,110 @@ function changeBag(slug: string, add: boolean) {
   if (add) items.add(slug)
   else items.delete(slug)
   memory = [...items].join(',')
-  try { localStorage.setItem(storageKey, memory) } catch { /* Keep the bag in this tab. */ }
+  try {
+    localStorage.setItem(storageKey, memory)
+  } catch {
+    /* Keep the bag in this tab. */
+  }
   window.dispatchEvent(new Event(storageKey))
 }
 
-export function AddToBag({ slug }: { slug: string }) {
+export function AddToBag({ slug, price }: { slug: string; price?: number }) {
   const added = useBag().includes(slug)
-  return <button className="cookbook-button" onClick={() => {changeBag(slug, true); window.dispatchEvent(new Event("open-cookbook-bag"))}}>
-    {added ? 'View bag' : 'Add to bag'}
-  </button>
+  return (
+    <button
+      className="btn wide"
+      onClick={() => {
+        changeBag(slug, true)
+        window.dispatchEvent(new Event('open-cookbook-bag'))
+      }}
+    >
+      {added ? 'View bag' : 'Add to bag'}
+      {price !== undefined && ' · ' + formatPrice(price)} ↗
+    </button>
+  )
 }
 
-export function CookbookBag({listings}: {listings: Listing[]}) {
+export function CookbookBag({ listings }: { listings: Listing[] }) {
   const slugs = useBag()
-  const items = listings.filter(item => slugs.includes(item.slug))
-  const [open,setOpen] = useState(false)
+  const items = listings.filter((item) => slugs.includes(item.slug))
+  const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
-    const show = () => setOpen(true)
+    const show = () => dialog.current?.showModal()
     window.addEventListener('open-cookbook-bag', show)
     return () => window.removeEventListener('open-cookbook-bag', show)
   }, [])
-  return <Sheet open={open} onOpenChange={setOpen}>
-    <SheetTrigger asChild><OpenCartButton quantity={items.length} /></SheetTrigger>
-    <SheetContent className="overflow-y-auto p-6">
-      <SheetHeader>
-        <SheetTitle>Your bag</SheetTitle>
-        <SheetDescription>{items.length ? 'Your selected cookbooks and bundles.' : 'Your bag is empty.'}</SheetDescription>
-      </SheetHeader>
-      <ul>{items.map(item => {
-        const checkout = item.checkout
-        return <li key={item.slug} className="border-b py-4">
-          <strong>{item.title}</strong> · {formatPrice(item.price)}
-          <div><button className="underline" onClick={() => changeBag(item.slug, false)} aria-label={'Remove ' + item.title}>Remove</button></div>
-          {checkout && <a className="cookbook-text-link" href={checkout}>Buy on Gumroad</a>}
-        </li>
-      })}</ul>
-      {items.length > 0 && <p className="py-4">Subtotal {formatPrice(items.reduce((sum, item) => sum + item.price, 0))}</p>}
-      {items.some(item => !item.checkout) && <p>Checkout is coming soon for these titles.</p>}
-    </SheetContent>
-  </Sheet>
+  return (
+    <>
+      <OpenCartButton quantity={items.length} onClick={() => dialog.current?.showModal()} />
+      <dialog
+        className="bag-dialog"
+        aria-label="Your bag"
+        ref={dialog}
+        onClick={(e) => {
+          if (
+            e.target === dialog.current &&
+            e.clientX < dialog.current.getBoundingClientRect().left
+          )
+            dialog.current.close()
+        }}
+      >
+        <div className="modal-top">
+          <h2>Your bag</h2>
+          <button
+            className="icon-btn"
+            aria-label="Close bag"
+            onClick={() => dialog.current?.close()}
+          >
+            ×
+          </button>
+        </div>
+        <div className="bag-body">
+          {items.length ? (
+            items.map((item) => (
+              <div className="bag-line" key={item.slug}>
+                <img src={item.image} alt="" />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>Digital cookbook · PDF</p>
+                  <div className="bag-line-row">
+                    <span>{formatPrice(item.price)}</span>
+                    <button className="remove-line" onClick={() => changeBag(item.slug, false)}>
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="bag-empty">
+              <ShoppingBag />
+              <h3>Your next breakfast starts here.</h3>
+              <p>Pick a cookbook that sounds like your kind of meal.</p>
+              <a href="/#shop" className="btn" onClick={() => dialog.current?.close()}>
+                Explore the cookbook ↗
+              </a>
+            </div>
+          )}
+        </div>
+        {!!items.length && (
+          <div className="bag-total">
+            <div className="total-row">
+              <strong>Subtotal</strong>
+              <span>{formatPrice(items.reduce((n, item) => n + item.price, 0))} USD</span>
+            </div>
+            {items.map(
+              (item) =>
+                item.checkout && (
+                  <a className="btn wide" key={item.slug} href={item.checkout}>
+                    {items.length === 1 ? 'Secure checkout' : 'Buy ' + item.title} ↗
+                  </a>
+                ),
+            )}
+            <p className="checkout-caption">Instant PDFs · No subscription</p>
+          </div>
+        )}
+      </dialog>
+    </>
+  )
 }

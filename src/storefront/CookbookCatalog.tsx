@@ -9,24 +9,34 @@ export function Catalog({ books }: { books: Listing[] }) {
   const [filters, setFilters] = useState<string[]>([])
   const [sort, setSort] = useState('featured')
 
-  const categories = [...new Set(books.flatMap(book => book.categories))]
-  const visible = books.filter((book) => !filters.length || book.categories.some(category => filters.includes(category)))
+  const categories = [...new Set(books.flatMap((book) => book.categories))]
+  const visible = books.filter(
+    (book) => !filters.length || book.categories.some((category) => filters.includes(category)),
+  )
   if (sort !== 'featured') {
     visible.sort((a, b) => (sort === 'ascending' ? a.price - b.price : b.price - a.price))
   }
 
   return (
-    <section id="shop" className="cookbook-wrap cookbook-section">
-      <h2>Find your craving.</h2>
-      <div className="cookbook-tools">
-        <fieldset aria-label="Filter cookbooks">
-          <button type="button" aria-pressed={!filters.length} onClick={() => setFilters([])}>
+    <section id="shop" className="wrap section cookbook-shop">
+      <div className="section-head">
+        <h2>Find your craving.</h2>
+      </div>
+      <div className="catalog-tools">
+        <div className="category-row" role="group" aria-label="Filter cookbooks">
+          <button
+            type="button"
+            className={!filters.length ? 'chip active' : 'chip'}
+            aria-pressed={!filters.length}
+            onClick={() => setFilters([])}
+          >
             All cookbooks
           </button>
           {categories.map((category) => (
             <button
               type="button"
               key={category}
+              className={filters.includes(category) ? 'chip active' : 'chip'}
               aria-pressed={filters.includes(category)}
               onClick={() => {
                 setFilters((current) =>
@@ -39,34 +49,40 @@ export function Catalog({ books }: { books: Listing[] }) {
               {category}
             </button>
           ))}
-        </fieldset>
-        <label>
-          <span className="sr-only">Sort cookbooks</span>
-          <select value={sort} onChange={(event) => setSort(event.target.value)}>
-            <option value="featured">Our picks</option>
-            <option value="ascending">Price: low to high</option>
-            <option value="descending">Price: high to low</option>
-          </select>
-        </label>
+        </div>
+        <div className="shop-meta">
+          <label>
+            <span className="catalog-results">Sort cookbooks</span>
+            <select value={sort} onChange={(event) => setSort(event.target.value)}>
+              <option value="featured">Our picks</option>
+              <option value="ascending">Price: low to high</option>
+              <option value="descending">Price: high to low</option>
+            </select>
+          </label>
+        </div>
       </div>
-      <p className="cookbook-result" role="status">
+      <p className="catalog-results" role="status">
         {visible.length} {visible.length === 1 ? 'cookbook' : 'cookbooks'}
       </p>
-      <ul className="cookbook-grid">
+      <div className="product-grid">
         {visible.map((book) => (
-          <li key={book.slug}>
-            <Link href={'/cookbooks/' + book.slug}>
-              <div className="cookbook-cover">
+          <article className="product-card illustrated-card" key={book.slug}>
+            <div className="product-image">
+              <Link href={'/cookbooks/' + book.slug}>
                 <Image src={book.image} alt="" width={480} height={590} />
+              </Link>
+            </div>
+            <div className="card-info">
+              <div className="card-title-row">
+                <h3>
+                  <Link href={'/cookbooks/' + book.slug}>{book.title}</Link>
+                </h3>
+                <span className="card-price">{formatPrice(book.price)}</span>
               </div>
-              <div className="cookbook-card-caption">
-                <h3>{book.title}</h3>
-                <span>{formatPrice(book.price)}</span>
-              </div>
-            </Link>
-          </li>
+            </div>
+          </article>
         ))}
-      </ul>
+      </div>
     </section>
   )
 }

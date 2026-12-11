@@ -11,6 +11,7 @@ import { GeistMono } from 'geist/font/mono'
 import React from 'react'
 import './globals.css'
 import '@/storefront/storefront.css'
+import '@/storefront/reference.css'
 
 export const dynamic = 'force-dynamic'
 

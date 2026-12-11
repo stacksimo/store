@@ -13,11 +13,11 @@ export const OpenCartButton = forwardRef<HTMLButtonElement, Props>(function Open
       type="button"
       aria-label={'Open shopping bag, ' + quantity + ' items'}
       {...props}
-      className={'cookbook-bag-button ' + className}
+      className={'bag-btn ' + className}
     >
       <ShoppingBag size={19} aria-hidden="true" />
       <span>Bag</span>
-      <span className="cookbook-bag-count">{quantity}</span>
+      <span className="bag-count">{quantity}</span>
     </button>
   )
 })
