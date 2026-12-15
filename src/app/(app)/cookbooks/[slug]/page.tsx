@@ -8,7 +8,11 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const { cookbooks } = await getCatalog()
   const match = cookbooks.find((item) => item.slug === slug)
-  return { title: match ? match.title + ' | ' + storeName : storeName }
+  return {
+    title: match ? match.title + ' | ' + storeName : storeName,
+    description: match?.description.split('. ')[0],
+    alternates: match ? { canonical: '/cookbooks/' + match.slug } : undefined,
+  }
 }
 
 export default async function CookbookPage({ params }: Props) {
