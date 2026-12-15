@@ -36,11 +36,12 @@ jobs:
           test -s .open-next/worker.js
           grep -Fq 'Savorlette' src/storefront/catalog.ts
           grep -Fq '#174838' src/storefront/reference.css
-          pnpm exec wrangler deploy --dry-run --keep-vars --name payload-store
+          node node_modules/wrangler/bin/wrangler.js deploy --dry-run --keep-vars --name payload-store
       - name: Publish payload-store
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.SAVORLETTE_RELEASE_ONCE }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN"
-          pnpm exec wrangler deploy --keep-vars --name payload-store --message "Savorlette storefront ${GITHUB_SHA:0:7}"
+          node node_modules/wrangler/bin/wrangler.js deploy --keep-vars --name payload-store
+
 
