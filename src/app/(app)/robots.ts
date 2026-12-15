@@ -1,16 +1,9 @@
-/* eslint-disable no-restricted-exports */
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
-  : 'http://localhost:3000'
+const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'https://savorlette.shop'
 
 export default function robots() {
   return {
     host: baseUrl,
-    rules: [
-      {
-        userAgent: '*',
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/admin/', '/api/'] }],
+    sitemap: baseUrl + '/sitemap.xml',
   }
 }

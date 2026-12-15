@@ -12,26 +12,31 @@ export async function generateMetadata() {
   const book = cookbooks.length === 1 ? cookbooks[0] : undefined
   return {
     title: book ? book.title + ' | ' + storeName : storeName,
-    description: book?.description,
+    description: book?.description || 'Illustrated digital cookbooks for two or four, with step-by-step recipes, weekly menus and printable shopping lists.',
+    alternates: { canonical: '/' },
   }
 }
 
 export default async function HomePage() {
   const { cookbooks, bundles, sample } = await getCatalog()
-  const preview = cookbooks.find((book) => book.slug === 'pasta-for-two') ?? cookbooks[0]
+  const preview = cookbooks.find(book => book.slug === 'prep-once-dinners-ready') ?? cookbooks[0]
+  const otherBooks = cookbooks.filter(book => book.slug !== preview?.slug)
+  const left = otherBooks.find(book => book.slug === 'weeknight-dinners-for-two') ?? otherBooks[0]
+  const right = otherBooks.find(book => book.slug === 'high-protein-meals-for-two' && book !== left)
+    ?? otherBooks.find(book => book !== left)
   return (
     <div className="polished-home">
       <section className="wrap polished-hero" aria-labelledby="cookbook-title">
         <div className="polished-hero-copy">
           <h1 id="cookbook-title">
-            From saved.
+            Dinner,
             <br />
-            To <em>served.</em>
+            <em>illustrated.</em>
           </h1>
           <p>
             {cookbooks.length === 1
               ? 'An illustrated cookbook for high-protein weekday breakfasts.'
-              : 'Illustrated cookbooks for whatever sounds good.'}
+              : 'Pick a recipe for two or four. See what you need and follow every step in pictures.'}
           </p>
           <a className="btn" href="#shop">
             {cookbooks.length === 1 ? 'Explore the cookbook' : 'Explore the cookbooks'}{' '}
@@ -41,9 +46,9 @@ export default async function HomePage() {
         <a href="#shop" className="hero-books" aria-label="Explore our illustrated cookbooks">
           {preview &&
             [
-              cookbooks.find(book => book.slug !== preview.slug)?.image ?? preview.gallery[2]?.url,
+              left?.image ?? preview.gallery[2]?.url,
               preview.image,
-              cookbooks[6]?.image ?? preview.gallery[1]?.url,
+              right?.image ?? preview.gallery[1]?.url,
             ].map(
               (src, index) =>
                 src && (
