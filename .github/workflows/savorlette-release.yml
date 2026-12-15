@@ -1,0 +1,46 @@
+name: Savorlette release
+on:
+  push:
+    branches: [savorlette-brand]
+    paths: ['.github/workflows/savorlette-release.yml']
+permissions:
+  contents: read
+concurrency: savorlette-production
+jobs:
+  publish:
+    if: github.repository == 'stacksimo/store' && github.actor == 'stacksimo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SERVER_URL: https://savorlette.shop
+      NEXT_PUBLIC_STORE_NAME: Savorlette
+      NEXT_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - run: npm install --global pnpm@12.21.0
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare disposable build database
+        run: |
+          echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" > .dev.vars
+          pnpm migrate:local
+      - name: Build Savorlette
+        run: pnpm build:worker
+      - name: Verify the Worker package
+        run: |
+          test -s .open-next/worker.js
+          grep -Fq 'Savorlette' src/storefront/catalog.ts
+          grep -Fq '#174838' src/storefront/reference.css
+          pnpm exec wrangler deploy --dry-run --keep-vars --name payload-store
+      - name: Publish payload-store
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SAVORLETTE_RELEASE_ONCE }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          pnpm exec wrangler deploy --keep-vars --name payload-store --message "Savorlette storefront ${GITHUB_SHA:0:7}"
+
