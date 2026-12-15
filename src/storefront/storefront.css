@@ -13,14 +13,14 @@
 
 :root,
 [data-theme='dark'] {
-  --cook-paper: #fffaf2;
-  --cook-ink: #29251f;
-  --cook-brand: #a93625;
-  --cook-on-brand: #fffaf5;
-  --cook-soft: #e6ebdc;
-  --cook-peach: #f1e7db;
-  --cook-rule: #e2dcd0;
-  --cook-muted: #675f53;
+  --cook-paper: #fff9ef;
+  --cook-ink: #202f29;
+  --cook-brand: #174838;
+  --cook-on-brand: #fff9ef;
+  --cook-soft: #dce8d7;
+  --cook-peach: #f6e3db;
+  --cook-rule: #dbd9ca;
+  --cook-muted: #566259;
   --cook-serif: 'Cookbook Serif', Georgia, serif;
   --cook-sans: 'Cookbook Sans', Arial, sans-serif;
   --background: var(--cook-paper);
