@@ -47,7 +47,7 @@ export function AddToBag({ slug, price, checkout }: { slug: string; price?: numb
   const added = useBag().includes(slug)
   if (checkout) return (
     <a className="btn wide" href={checkout}>
-      Buy now{price !== undefined && ' · ' + formatPrice(price)} ↗
+      Buy on Gumroad{price !== undefined && ' · ' + formatPrice(price)} ↗
     </a>
   )
   return (
@@ -118,10 +118,10 @@ export function CookbookBag({ listings }: { listings: Listing[] }) {
           ) : (
             <div className="bag-empty">
               <ShoppingBag />
-              <h3>Your next breakfast starts here.</h3>
+              <h3>Your bag is empty.</h3>
               <p>Pick a cookbook that sounds like your kind of meal.</p>
               <a href="/#shop" className="btn" onClick={() => dialog.current?.close()}>
-                Explore the cookbook ↗
+                Browse cookbooks ↗
               </a>
             </div>
           )}

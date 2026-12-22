@@ -1,3 +1,4 @@
+import { pageMeta } from '@/storefront/metadata'
 import { Faq } from '@/storefront/Faq'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
@@ -10,11 +11,12 @@ import { formatPrice, storeName } from '@/storefront/catalog'
 export async function generateMetadata() {
   const { cookbooks } = await getCatalog()
   const book = cookbooks.length === 1 ? cookbooks[0] : undefined
-  return {
-    title: book ? book.title + ' | ' + storeName : storeName,
-    description: book?.description || 'Illustrated digital cookbooks for two or four, with step-by-step recipes, weekly menus and printable shopping lists.',
-    alternates: { canonical: '/' },
-  }
+  return pageMeta(
+    '/',
+    book ? book.title + ' | ' + storeName : storeName + ' | Illustrated Digital Cookbooks',
+    book?.description || 'Browse illustrated PDF cookbooks for two or four. Preview recipes, weekly menus and printable shopping lists before you buy.',
+    cookbooks.find(item => item.slug === 'prep-once-dinners-ready') ?? cookbooks[0],
+  )
 }
 
 export default async function HomePage() {
@@ -35,8 +37,8 @@ export default async function HomePage() {
           </h1>
           <p>
             {cookbooks.length === 1
-              ? 'An illustrated cookbook for high-protein weekday breakfasts.'
-              : 'Pick a recipe for two or four. See what you need and follow every step in pictures.'}
+              ? cookbooks[0].description.split('. ')[0]
+              : 'Browse PDF cookbooks for two or four. Preview the ingredients and follow each step in pictures.'}
           </p>
           <a className="btn" href="#shop">
             {cookbooks.length === 1 ? 'Explore the cookbook' : 'Explore the cookbooks'}{' '}

@@ -101,8 +101,8 @@ export default async function ProductPage({ params }: Args) {
     offers: {
       '@type': 'AggregateOffer',
       availability: hasStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      price: price,
-      priceCurrency: 'usd',
+      price: price == null ? undefined : (price / 100).toFixed(2),
+      priceCurrency: 'USD',
     },
   }
 

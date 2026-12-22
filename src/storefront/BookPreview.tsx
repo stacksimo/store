@@ -48,7 +48,7 @@ export function RecipePreview({ book, phone = false }: { book: Listing; phone?: 
       )}
       <dialog ref={dialog} className="recipe-preview" aria-label="Cookbook preview">
         <div className="modal-top">
-          <h2>{book.recipes[0] ?? book.title}</h2>
+          <h2>{pages[0].alt?.split(/\s+[–—-]\s+/)[0] || book.title}</h2>
           <button
             className="icon-btn"
             aria-label="Close preview"

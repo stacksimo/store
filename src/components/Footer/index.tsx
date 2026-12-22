@@ -29,7 +29,7 @@ export async function Footer() {
             <div>
               <strong>Good to know</strong>
               <Link href="/#faq">Download information</Link>
-              <Link href="/help">Download help</Link>
+              <Link href="/help">Order and refund help</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/preview-details">About the cookbooks</Link>
             </div>

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { formatPrice, type Listing } from './catalog'
 import { AddToBag } from './Bag'
 import { RecipePreview, ProductGallery } from './BookPreview'
-import { RecipeIndex, StickyPurchase } from './ProductControls'
+import { RecipeIndex } from './ProductControls'
 import { BookGrid } from './CookbookCatalog'
 import { Faq } from './Faq'
 
@@ -11,7 +11,7 @@ export function BookFeature({ book, related }: { book: Listing; related: Listing
   const pasta = book.slug === 'pasta-for-two'
   return (
     <article
-      className="has-sticky pasta-product revised-product"
+      className="pasta-product revised-product"
       style={{ '--book-tint': 'var(--cook-soft)' } as React.CSSProperties}
     >
       <div className="wrap">
@@ -37,7 +37,7 @@ export function BookFeature({ book, related }: { book: Listing; related: Listing
               <AddToBag slug={book.slug} price={book.price} checkout={book.checkout} />
               <RecipePreview book={book} />
             </div>
-            <p className="purchase-delivery">Instant PDF download after payment</p>
+            <p className="purchase-delivery">{book.checkout ? "Gumroad emails your receipt and download link after payment." : "Digital download after payment."}</p>
             {(breakfast || pasta) && (
               <>
                 <div className="fit-facts">
@@ -138,7 +138,6 @@ export function BookFeature({ book, related }: { book: Listing; related: Listing
         <div className="section-head"><h2>Find your next favorite.</h2></div>
         <BookGrid books={related} />
       </section>}
-      <StickyPurchase book={book} />
     </article>
   )
 }

@@ -2,7 +2,7 @@ const faq = [
   ['Is this a physical book or a download?', 'Each cookbook is a digital PDF.'],
   [
     'How do I get my cookbook after buying?',
-    'Use your order confirmation to find the download instructions.',
+    'After checkout, open your Gumroad receipt and select View content to download your files.',
   ],
   [
     'Can I use it on my phone or print it?',
@@ -23,7 +23,7 @@ const faq = [
   ],
   [
     'What if I need help with my order?',
-    'Check your receipt for support information or look up your order.',
+    'Reply to your Gumroad receipt with your order reference for help with payment or refunds.',
   ],
 ]
 

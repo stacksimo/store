@@ -28,7 +28,9 @@ export async function Header() {
             {bundles.length > 0 && <Link href="/#bundles">The whole collection</Link>}
           </nav>
           <div className="nav-actions">
-            <CookbookBag listings={[...cookbooks, ...bundles]} />
+            {[...cookbooks, ...bundles].some(item => !item.checkout) && (
+              <CookbookBag listings={[...cookbooks, ...bundles]} />
+            )}
             <MobileMenu bundles={bundles.length > 0} />
           </div>
         </div>

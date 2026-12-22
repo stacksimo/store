@@ -20,7 +20,7 @@ export function Catalog({ books }: { books: Listing[] }) {
   return (
     <section id="shop" className="wrap section cookbook-shop">
       <div className="section-head">
-        <h2>Find your craving.</h2>
+        <h2>Choose a cookbook</h2>
       </div>
       <div className="catalog-tools">
         <div className="category-row" role="group" aria-label="Filter cookbooks">

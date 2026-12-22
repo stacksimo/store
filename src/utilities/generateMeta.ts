@@ -30,7 +30,7 @@ export const generateMeta = async (args: { doc: Page | Product }): Promise<Metad
           ]
         : undefined,
       title: doc?.meta?.title || doc?.title || storeName,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
+      url: Array.isArray(doc?.slug) ? doc.slug.join('/') : '/' + (doc?.slug || ''),
     }),
     title: doc?.meta?.title || doc?.title || storeName,
   }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
+import { pageMeta } from '@/storefront/metadata'
 import { generateMeta } from '@/utilities/generateMeta'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
@@ -71,6 +72,9 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
     slug,
   })
 
+  if (!page && slug === 'privacy') {
+    return pageMeta('/privacy', 'Privacy | Savorlette', 'How Savorlette stores your bag and how Gumroad handles checkout and delivery.')
+  }
   return generateMeta({ doc: page })
 }
 

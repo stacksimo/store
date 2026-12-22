@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next'
 
-export const redirects: NextConfig['redirects'] = async () => {
+export const redirects: NonNullable<NextConfig['redirects']> = async () => {
   const internetExplorerRedirect = {
     destination: '/ie-incompatible.html',
     has: [
@@ -14,5 +14,13 @@ export const redirects: NextConfig['redirects'] = async () => {
     source: '/:path((?!ie-incompatible.html$).*)', // all pages except the incompatibility page
   }
 
-  return [internetExplorerRedirect]
+  return [
+    internetExplorerRedirect,
+    { source: '/shop', destination: '/', permanent: true },
+    ...['prep-once-dinners-ready', 'weeknight-dinners-for-two', 'high-protein-meals-for-two'].map(slug => ({
+      source: '/products/' + slug,
+      destination: '/cookbooks/' + slug,
+      permanent: true,
+    })),
+  ]
 }
